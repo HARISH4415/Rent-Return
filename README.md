@@ -1,22 +1,57 @@
 # Rent & Return — Borrow First, Buy Later
 
-A modern, responsive peer-to-peer rental marketplace built with **React**, **Vite**, **Tailwind CSS**, **React Router**, **Lucide Icons**, **Recharts**, **React Hot Toast**, and **Supabase**.
+A modern, full-screen responsive peer-to-peer rental marketplace built with **React**, **Vite**, **Tailwind CSS**, **shadcn/ui** (Radix UI), **mapcn / MapLibre GL**, **React Router**, **Lucide Icons**, **Recharts**, **React Hot Toast**, and **Supabase** — priced in **Indian Rupees (`₹` / `INR`)**.
 
-## Features
+## Key Capabilities
 
-- **Unified Dual-Role Accounts**: Every user account can seamlessly switch between **Borrower** and **Lender** views.
-- **11 Complete Interactive Pages**:
-  1. **Landing Page** (`/`) — Hero search, AI Gear Finder, categories, How It Works, Borrower/Lender benefits, featured products, and testimonials.
-  2. **Explore Items** (`/explore`) — Search, category sidebar, daily price range, date availability filter, distance sorting, wishlist saving, and Google Maps / neighborhood zone view.
-  3. **Product Details** (`/products/:id`) — Multi-photo gallery, owner verification badges, live date overlap prevention, dynamic pricing calculator, peer reviews, and real-time owner chat.
-  4. **List an Item** (`/list-item`) — 5-step listing creation and editing wizard with image uploads and blocked dates.
-  5. **Booking & Checkout** (`/booking/:productId`) — Dynamic rental cost + 8% platform fee + refundable security deposit calculation and payment method selection.
-  6. **My Rentals** (`/my-rentals`) — Borrower dashboard for ongoing, upcoming, and completed rentals, cancellation, and return submission with after-rental photos.
-  7. **My Listings** (`/my-listings`) — Lender dashboard for KPI tracking, listing pause/edit/delete, and approving/declining booking requests.
-  8. **Return Management** (`/returns`) — Side-by-side before-and-after photo inspection, return approval with automatic deposit refund, and dispute reporting.
-  9. **Wallet & Earnings** (`/wallet`) — Available balance, pending earnings, held security deposits, withdrawals, payout methods, and transaction history.
-  10. **Profile & Settings** (`/profile`) — Avatar upload, verification status, saved addresses, notification preferences, and messages inbox.
-  11. **Admin Dashboard** (`/admin`) — Dark-themed moderation console with Recharts booking & revenue analytics, user/listing/booking/return/payment/dispute management, and CSV export.
+- **Role-Specific Borrower / Lender Switcher**: One unified account switches dynamically between **Borrower** and **Lender** views, filtering navigation links, sidebar tools, return queues, wallet metrics, and landing page showcases to show only what is relevant to the active role.
+- **Interactive Vector Maps (`@mapcn/map`)**: Powered by `maplibre-gl` with custom `₹/day` price markers, clickable item popups, zoom/compass/locate controls, and optional Google Maps embed support (`VITE_GOOGLE_MAPS_API_KEY`).
+- **Custom shadcn / Radix UI Controls**: Rounded purple-themed dropdown selectors (`Select`), responsive pill navigation, interactive before/after photo comparison slider, and live listing card preview.
+- **INR (`₹`) Formatting & Escrow Workflow**: All daily rental rates, 8% platform fees, refundable security deposits, wallet balances, and transaction ledgers use `en-IN` (`₹`) formatting with date-overlap prevention.
+- **Smart Gear Finder**: Built-in local semantic gear matcher (`src/services/aiService.js`) with zero external API keys required.
+
+## Pages (11 Complete Workflows)
+
+1. **Landing Page** (`/`) — Full-width Bento Hero with static hover-zoom spotlight cards, search dock with custom category dropdown, AI Gear Concierge modal, curated categories, 3-step workflow, role-specific Borrower/Lender Bento showcases, and testimonials.
+2. **Explore Gear** (`/explore`) — Search, category pill strip, INR price range slider (`₹300`–`₹6,000/day`), rental date availability filter, distance indicator, wishlist toggle, custom sort dropdown, and interactive `@mapcn/map` view across 12 seeded items (including Cameras, Power Tools, Outdoor, Audio/DJ, Gaming/PS5/Switch/Sim Racing, Events, E-Bikes, and Kitchen).
+3. **Product Details** (`/products/:id`) — Multi-photo gallery, owner trust & ID verification badges, reserved date display with live overlap validation, dynamic INR cost breakdown, neighborhood map, peer reviews, and real-time owner chat.
+4. **List an Item** (`/list-item`) — 5-step wizard with photo upload, INR pricing & deposit setup, unavailable date blocking, and a real-time live Borrower Card preview.
+5. **Booking & Checkout** (`/booking/:productId`) — Rental timeline, payment method selection, dynamic cost + 8% fee + refundable deposit calculation, and instant reservation.
+6. **My Rentals** (`/my-rentals`) — Borrower dashboard with lifecycle progress bars, return deadlines, booking cancellation, and after-rental condition photo submission.
+7. **My Listings** (`/my-listings`) — Lender KPI grid, incoming booking request approval/handover controls, and listing edit/pause/delete actions.
+8. **Return Management** (`/returns`) — Role-filtered return queue featuring side-by-side and interactive slider before-and-after photo inspection, 1-click deposit refund release, and dispute reporting.
+9. **Wallet & Earnings** (`/wallet`) — Role-adapted wallet summary (`Payments & Security Deposits` for Borrowers, `Wallet & Earnings` with Payout Velocity chart and withdrawals for Lenders), saved payment methods, and transaction ledger.
+10. **Profile & Settings** (`/profile`) — Tabbed profile studio covering personal info, avatar upload, email/phone/ID verification, saved addresses, notification preferences, and peer messages inbox.
+11. **Admin Dashboard** (`/admin`) — Dark obsidian moderation console (`#0B0816`) with Recharts booking & revenue charts, CSV report export, and user, listing, booking, return, payment, dispute, and policy controls.
+
+## Project Structure
+
+```text
+src/
+  assets/               # Custom Rent & Return brand logo (logo.png)
+  components/
+    ui/                 # shadcn/ui & mapcn components (button.jsx, select.jsx, map.jsx)
+    Navbar.jsx
+    Footer.jsx
+    Sidebar.jsx
+    ProductCard.jsx
+    SearchBar.jsx
+    CategoryCard.jsx
+    BookingCard.jsx
+    LocationMap.jsx
+    GeminiAssistantModal.jsx
+    AuthModal.jsx
+    ProtectedRoute.jsx
+  context/              # AuthContext (unified account + Borrower/Lender mode)
+  data/                 # Seed categories, users, 12 products (INR), bookings, returns
+  layouts/              # MainLayout, DashboardLayout, AdminLayout
+  lib/                  # cn utility (utils.js)
+  pages/                # All 11 application pages
+  services/             # supabase, authService, productService, bookingService, paymentService, aiService
+  utils/                # INR formatters, pricing calculator, date helpers
+supabase/
+  schema.sql            # 12 PostgreSQL tables, overlap trigger, storage & RLS policies
+```
 
 ## Local Development
 
@@ -25,11 +60,16 @@ npm install
 npm run dev
 ```
 
-## Supabase & API Configuration
+Build for production:
+
+```bash
+npm run build
+```
+
+## Optional Supabase & Google Maps Configuration
 
 1. Copy `.env.example` to `.env`:
    - `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` for live Supabase Postgres, Auth, and Storage.
-   - `VITE_GOOGLE_MAPS_API_KEY` for embedded Google Maps location previews.
-   - `VITE_GEMINI_FUNCTION_URL` pointing to your deployed Supabase Edge Function (`supabase/functions/gemini-recommend/index.ts`) with `GEMINI_API_KEY` stored as a server-side Supabase secret.
+   - `VITE_GOOGLE_MAPS_API_KEY` if you want embedded Google Maps instead of the built-in `mapcn` / MapLibre GL vector map.
 2. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor to create all 12 tables, overlap-prevention triggers, indexes, storage bucket, and RLS policies.
-3. Without `.env` keys, the app runs out-of-the-box with a persistent local database and built-in demo accounts (`elena@rentandreturn.app`, `marcus@rentandreturn.app`, `priya@rentandreturn.app`, and `admin@rentandreturn.app`).
+3. Without `.env`, the app runs out-of-the-box using a persistent `localStorage` engine (`rent_and_return_db_inr_v3`) and built-in demo accounts (`elena@rentandreturn.app`, `marcus@rentandreturn.app`, `priya@rentandreturn.app`, and `admin@rentandreturn.app`).
