@@ -1,0 +1,367 @@
+import { useEffect, useState } from 'react';
+import {
+  Calendar,
+  Heart,
+  MapPin,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import GeminiAssistantModal from '../components/GeminiAssistantModal';
+import LocationMap from '../components/LocationMap';
+import ProductCard from '../components/ProductCard';
+import SearchBar from '../components/SearchBar';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { useAuth } from '../context/AuthContext';
+import { fetchCategories, fetchProducts } from '../services/productService';
+
+export default function Explore() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { wishlistIds } = useAuth();
+
+  const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showMap, setShowMap] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+
+  const [filters, setFilters] = useState({
+    query: searchParams.get('q') || '',
+    category: searchParams.get('category') || 'all',
+    location: searchParams.get('location') || '',
+    minPrice: '',
+    maxPrice: 5000,
+    availableOnly: false,
+    startDate: '',
+    endDate: '',
+    sort: 'popular',
+    wishlistOnly: searchParams.get('wishlist') === 'true',
+  });
+
+  useEffect(() => {
+    fetchCategories().then(setCategories);
+  }, []);
+
+  useEffect(() => {
+    setFilters((prev) => ({
+      ...prev,
+      query: searchParams.get('q') ?? prev.query,
+      category: searchParams.get('category') ?? 'all',
+      location: searchParams.get('location') ?? prev.location,
+      wishlistOnly: searchParams.get('wishlist') === 'true',
+    }));
+  }, [searchParams]);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    fetchProducts({
+      query: filters.query,
+      category: filters.category,
+      location: filters.location,
+      minPrice: filters.minPrice,
+      maxPrice: filters.maxPrice,
+      availableOnly: filters.availableOnly,
+      startDate: filters.startDate,
+      endDate: filters.endDate,
+      sort: filters.sort,
+    })
+      .then((res) => {
+        if (!active) return;
+        const finalItems = filters.wishlistOnly
+          ? res.filter((p) => wishlistIds.includes(p.id))
+          : res;
+        setProducts(finalItems);
+      })
+      .finally(() => active && setLoading(false));
+
+    return () => {
+      active = false;
+    };
+  }, [filters, wishlistIds]);
+
+  const resetFilters = () => {
+    setFilters({
+      query: '',
+      category: 'all',
+      location: '',
+      minPrice: '',
+      maxPrice: 5000,
+      availableOnly: false,
+      startDate: '',
+      endDate: '',
+      sort: 'popular',
+      wishlistOnly: false,
+    });
+    setSearchParams({});
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-10">
+      {/* Header */}
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#7C3AED]">
+            Neighborhood Marketplace
+          </span>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#19152B]">
+            Explore Nearby Gear
+          </h1>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setAiOpen(true)}
+            className="inline-flex items-center gap-2 rounded-full bg-[#19152B] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#5420A8]"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-violet-300" />
+            AI Concierge
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowMap(!showMap)}
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition ${
+              showMap
+                ? 'border-[#5420A8] bg-[#5420A8] text-white'
+                : 'border-[#EAE6F2] bg-white text-[#19152B] hover:border-[#7C3AED]'
+            }`}
+          >
+            <MapPin className="h-3.5 w-3.5" />
+            {showMap ? 'Hide Map' : 'Neighborhood Map'}
+          </button>
+        </div>
+      </div>
+
+      {/* Search Dock */}
+      <div className="mt-6">
+        <SearchBar
+          categories={categories}
+          initialQuery={filters.query}
+          initialLocation={filters.location}
+          initialCategory={filters.category}
+          onSearch={({ query, location, category }) =>
+            setFilters((prev) => ({ ...prev, query, location, category }))
+          }
+        />
+      </div>
+
+      {/* Quick Category Pill Strip */}
+      <div className="no-scrollbar mt-5 flex items-center gap-2 overflow-x-auto pb-1">
+        <button
+          type="button"
+          onClick={() => setFilters((p) => ({ ...p, category: 'all' }))}
+          className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
+            filters.category === 'all'
+              ? 'bg-[#5420A8] text-white shadow-sm'
+              : 'border border-[#EAE6F2] bg-white text-[#77738A] hover:text-[#19152B]'
+          }`}
+        >
+          All Categories
+        </button>
+        {categories.map((cat) => {
+          const active = filters.category === cat.slug || filters.category === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setFilters((p) => ({ ...p, category: cat.slug }))}
+              className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
+                active
+                  ? 'bg-[#5420A8] text-white shadow-sm'
+                  : 'border border-[#EAE6F2] bg-white text-[#77738A] hover:border-[#7C3AED] hover:text-[#19152B]'
+              }`}
+            >
+              {cat.name}
+            </button>
+          );
+        })}
+      </div>
+
+      {showMap && (
+        <div className="mt-6">
+          <LocationMap
+            locationLabel={filters.location || 'Austin, TX'}
+            products={products}
+            height="h-72"
+          />
+        </div>
+      )}
+
+      <div className="mt-8 flex flex-col gap-8 lg:flex-row">
+        {/* Sidebar Filters */}
+        <aside className="w-full shrink-0 lg:w-72">
+          <div className="sticky top-24 rounded-3xl border border-[#EAE6F2] bg-white p-5 shadow-card">
+            <div className="flex items-center justify-between border-b border-[#EAE6F2] pb-3.5">
+              <span className="flex items-center gap-2 text-sm font-extrabold text-[#19152B]">
+                <SlidersHorizontal className="h-4 w-4 text-[#5420A8]" />
+                Refine Results
+              </span>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#5420A8] hover:underline"
+              >
+                <RotateCcw className="h-3 w-3" />
+                Reset
+              </button>
+            </div>
+
+            {/* Daily Budget */}
+            <div className="mt-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#77738A]">
+                  Max Daily Rate
+                </p>
+                <span className="rounded-full bg-[#EFE9FA] px-2.5 py-0.5 text-xs font-extrabold tabular-nums text-[#5420A8]">
+                  ₹{Number(filters.maxPrice).toLocaleString('en-IN')}/d
+                </span>
+              </div>
+              <input
+                type="range"
+                min={300}
+                max={6000}
+                step={100}
+                value={filters.maxPrice}
+                onChange={(e) => setFilters((p) => ({ ...p, maxPrice: Number(e.target.value) }))}
+                className="mt-3 w-full accent-[#5420A8]"
+              />
+              <div className="mt-2.5 grid grid-cols-2 gap-2">
+                <input
+                  type="number"
+                  min={0}
+                  placeholder="Min ₹"
+                  value={filters.minPrice}
+                  onChange={(e) => setFilters((p) => ({ ...p, minPrice: e.target.value }))}
+                  className="rounded-xl border border-[#EAE6F2] px-3 py-2 text-xs font-semibold outline-none focus:border-[#5420A8]"
+                />
+                <input
+                  type="number"
+                  min={0}
+                  placeholder="Max ₹"
+                  value={filters.maxPrice}
+                  onChange={(e) => setFilters((p) => ({ ...p, maxPrice: e.target.value }))}
+                  className="rounded-xl border border-[#EAE6F2] px-3 py-2 text-xs font-semibold outline-none focus:border-[#5420A8]"
+                />
+              </div>
+            </div>
+
+            {/* Date Availability */}
+            <div className="mt-6 border-t border-[#EAE6F2] pt-5">
+              <p className="mb-2.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#77738A]">
+                <Calendar className="h-3.5 w-3.5 text-[#5420A8]" />
+                Rental Window
+              </p>
+              <div className="space-y-2">
+                <input
+                  type="date"
+                  value={filters.startDate}
+                  onChange={(e) => setFilters((p) => ({ ...p, startDate: e.target.value }))}
+                  className="w-full rounded-xl border border-[#EAE6F2] px-3 py-2 text-xs font-medium outline-none focus:border-[#5420A8]"
+                />
+                <input
+                  type="date"
+                  value={filters.endDate}
+                  onChange={(e) => setFilters((p) => ({ ...p, endDate: e.target.value }))}
+                  className="w-full rounded-xl border border-[#EAE6F2] px-3 py-2 text-xs font-medium outline-none focus:border-[#5420A8]"
+                />
+              </div>
+
+              <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-xs font-bold text-[#19152B]">
+                <input
+                  type="checkbox"
+                  checked={filters.availableOnly}
+                  onChange={(e) => setFilters((p) => ({ ...p, availableOnly: e.target.checked }))}
+                  className="h-4 w-4 rounded accent-[#5420A8]"
+                />
+                Available right now only
+              </label>
+
+              <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-xs font-bold text-[#19152B]">
+                <input
+                  type="checkbox"
+                  checked={filters.wishlistOnly}
+                  onChange={(e) => setFilters((p) => ({ ...p, wishlistOnly: e.target.checked }))}
+                  className="h-4 w-4 rounded accent-[#5420A8]"
+                />
+                <Heart className="h-3.5 w-3.5 text-[#5420A8]" />
+                Wishlist ({wishlistIds.length})
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        {/* Product Grid */}
+        <div className="min-w-0 flex-1">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#EAE6F2] bg-white px-5 py-3 shadow-card">
+            <span className="text-sm font-medium text-[#77738A]">
+              Showing <strong className="font-extrabold text-[#19152B]">{products.length}</strong>{' '}
+              verified listings
+            </span>
+
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-[#77738A]">Sort:</span>
+              <div className="w-44">
+                <Select
+                  value={filters.sort}
+                  onValueChange={(val) => setFilters((p) => ({ ...p, sort: val }))}
+                >
+                  <SelectTrigger className="rounded-xl border border-[#EAE6F2] bg-[#F8F7FC] px-3 py-1.5 text-xs font-bold">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent align="end" className="w-48">
+                    <SelectItem value="popular">Most Popular</SelectItem>
+                    <SelectItem value="price_asc">Price: Low to High</SelectItem>
+                    <SelectItem value="price_desc">Price: High to Low</SelectItem>
+                    <SelectItem value="newest">Newest Arrivals</SelectItem>
+                    <SelectItem value="nearest">Nearest Distance</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </div>
+
+          {loading ? (
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {[...Array(6)].map((_, i) => (
+                <div
+                  key={i}
+                  className="h-80 animate-pulse rounded-3xl border border-[#EAE6F2] bg-white"
+                />
+              ))}
+            </div>
+          ) : products.length === 0 ? (
+            <div className="rounded-3xl border border-[#EAE6F2] bg-white p-14 text-center shadow-card">
+              <p className="text-lg font-extrabold text-[#19152B]">No matching gear found</p>
+              <p className="mt-2 text-sm text-[#77738A]">
+                Try resetting your filters or raising the max daily rate.
+              </p>
+              <button
+                onClick={resetFilters}
+                className="mt-6 rounded-full bg-[#5420A8] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#43188A]"
+              >
+                Reset All Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <GeminiAssistantModal open={aiOpen} onClose={() => setAiOpen(false)} products={products} />
+    </div>
+  );
+}
