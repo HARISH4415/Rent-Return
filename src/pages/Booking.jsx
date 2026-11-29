@@ -102,8 +102,8 @@ export default function Booking() {
   if (!product) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <p className="text-lg font-extrabold text-[#19152B]">Product unavailable</p>
-        <Link to="/explore" className="mt-3 inline-block text-sm font-bold text-[#5420A8] underline">
+        <p className="text-lg font-extrabold text-[#1C1917]">Product unavailable</p>
+        <Link to="/explore" className="mt-3 inline-block text-sm font-bold text-[#B45309] underline">
           Browse available items
         </Link>
       </div>
@@ -113,59 +113,59 @@ export default function Booking() {
   const paymentOptions = [
     ...(user?.payment_methods?.map((pm) => `${pm.brand} •••• ${pm.last4}`) || []),
     'Visa •••• 4242',
-    'Apple Pay / Instant Card',
-    'Bank Transfer (ACH)',
+    'UPI / Instant Card',
+    'Bank Transfer (IMPS/NEFT)',
   ].filter((v, i, arr) => arr.indexOf(v) === i);
 
   return (
     <div className="mx-auto w-full max-w-[1600px] px-4 py-10 sm:px-6 lg:px-10">
       <Link
         to={`/products/${product.id}`}
-        className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE6F2] bg-white px-4 py-1.5 text-xs font-bold text-[#77738A] hover:text-[#5420A8]"
+        className="inline-flex items-center gap-1.5 rounded-full border border-[#EFE9D5] bg-white px-4 py-1.5 text-xs font-bold text-[#6B6559] hover:text-[#1C1917]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Item
       </Link>
 
-      <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#19152B]">
+      <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1C1917]">
         Secure Rental Checkout
       </h1>
 
       {/* Timeline Strip */}
-      <div className="mt-6 grid gap-3 rounded-3xl border border-[#EAE6F2] bg-white p-4 shadow-card sm:grid-cols-3">
-        <div className="flex items-center gap-3 rounded-2xl bg-[#F8F7FC] p-3">
-          <Calendar className="h-5 w-5 text-[#5420A8]" />
+      <div className="mt-6 grid gap-3 rounded-3xl border border-[#EFE9D5] bg-white p-4 shadow-card sm:grid-cols-3">
+        <div className="flex items-center gap-3 rounded-2xl bg-[#FEFCE8] p-3">
+          <Calendar className="h-5 w-5 text-[#CA8A04]" />
           <div>
-            <p className="text-xs font-extrabold text-[#19152B]">1. Reserve &amp; Pick Up</p>
-            <p className="text-[11px] text-[#77738A]">Meet owner in {product.location}</p>
+            <p className="text-xs font-extrabold text-[#1C1917]">1. Reserve &amp; Pick Up</p>
+            <p className="text-[11px] text-[#6B6559]">Meet owner in {product.location}</p>
           </div>
         </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-[#F8F7FC] p-3">
-          <ShieldCheck className="h-5 w-5 text-[#7C3AED]" />
+        <div className="flex items-center gap-3 rounded-2xl bg-[#FEFCE8] p-3">
+          <ShieldCheck className="h-5 w-5 text-[#CA8A04]" />
           <div>
-            <p className="text-xs font-extrabold text-[#19152B]">2. Escrow Protection</p>
-            <p className="text-[11px] text-[#77738A]">Deposit held safely while you borrow</p>
+            <p className="text-xs font-extrabold text-[#1C1917]">2. Escrow Protection</p>
+            <p className="text-[11px] text-[#6B6559]">Deposit held safely while you borrow</p>
           </div>
         </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-[#F8F7FC] p-3">
+        <div className="flex items-center gap-3 rounded-2xl bg-[#FEFCE8] p-3">
           <RotateCcw className="h-5 w-5 text-[#16A36A]" />
           <div>
-            <p className="text-xs font-extrabold text-[#19152B]">3. Return &amp; Refund</p>
-            <p className="text-[11px] text-[#77738A]">Deposit released after inspection</p>
+            <p className="text-xs font-extrabold text-[#1C1917]">3. Return &amp; Refund</p>
+            <p className="text-[11px] text-[#6B6559]">Deposit released after inspection</p>
           </div>
         </div>
       </div>
 
       <form onSubmit={handleConfirm} className="mt-8 grid gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
-          <div className="rounded-3xl border border-[#EAE6F2] bg-white p-6 shadow-card">
-            <h2 className="flex items-center gap-2 text-base font-extrabold text-[#19152B]">
-              <Calendar className="h-5 w-5 text-[#5420A8]" />
+          <div className="rounded-3xl border border-[#EFE9D5] bg-white p-6 shadow-card">
+            <h2 className="flex items-center gap-2 text-base font-extrabold text-[#1C1917]">
+              <Calendar className="h-5 w-5 text-[#CA8A04]" />
               Rental Dates
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Pickup Date</label>
+                <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Pickup Date</label>
                 <input
                   type="date"
                   min={today}
@@ -174,17 +174,17 @@ export default function Booking() {
                     setStartDate(e.target.value);
                     if (e.target.value > endDate) setEndDate(e.target.value);
                   }}
-                  className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm font-medium outline-none focus:border-[#5420A8]"
+                  className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm font-medium outline-none focus:border-[#EAB308]"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Return Date</label>
+                <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Return Date</label>
                 <input
                   type="date"
                   min={startDate || today}
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm font-medium outline-none focus:border-[#5420A8]"
+                  className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm font-medium outline-none focus:border-[#EAB308]"
                 />
               </div>
             </div>
@@ -195,9 +195,9 @@ export default function Booking() {
             )}
           </div>
 
-          <div className="rounded-3xl border border-[#EAE6F2] bg-white p-6 shadow-card">
-            <h2 className="flex items-center gap-2 text-base font-extrabold text-[#19152B]">
-              <CreditCard className="h-5 w-5 text-[#5420A8]" />
+          <div className="rounded-3xl border border-[#EFE9D5] bg-white p-6 shadow-card">
+            <h2 className="flex items-center gap-2 text-base font-extrabold text-[#1C1917]">
+              <CreditCard className="h-5 w-5 text-[#CA8A04]" />
               Payment Method
             </h2>
             <div className="mt-4 space-y-2.5">
@@ -206,24 +206,24 @@ export default function Booking() {
                   key={option}
                   className={`flex cursor-pointer items-center justify-between rounded-2xl border p-4 transition ${
                     paymentMethod === option
-                      ? 'border-[#5420A8] bg-[#EFE9FA]/60'
-                      : 'border-[#EAE6F2] hover:bg-[#F8F7FC]'
+                      ? 'border-[#EAB308] bg-[#FEF9C3]/70'
+                      : 'border-[#EFE9D5] hover:bg-[#FEFCE8]'
                   }`}
                 >
-                  <span className="text-sm font-bold text-[#19152B]">{option}</span>
+                  <span className="text-sm font-bold text-[#1C1917]">{option}</span>
                   <input
                     type="radio"
                     name="paymentMethod"
                     checked={paymentMethod === option}
                     onChange={() => setPaymentMethod(option)}
-                    className="h-4 w-4 accent-[#5420A8]"
+                    className="h-4 w-4 accent-[#EAB308]"
                   />
                 </label>
               ))}
             </div>
 
             <div className="mt-5">
-              <label className="mb-1.5 block text-xs font-bold text-[#19152B]">
+              <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">
                 Message for Owner (Optional)
               </label>
               <textarea
@@ -231,47 +231,47 @@ export default function Booking() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Preferred pickup time or accessory questions..."
-                className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm outline-none focus:border-[#EAB308]"
               />
             </div>
           </div>
         </div>
 
         <div className="lg:col-span-5">
-          <div className="sticky top-24 rounded-3xl border border-[#EAE6F2] bg-white p-6 shadow-card">
-            <div className="flex gap-3.5 border-b border-[#EAE6F2] pb-5">
+          <div className="sticky top-24 rounded-3xl border border-[#EFE9D5] bg-white p-6 shadow-card">
+            <div className="flex gap-3.5 border-b border-[#EFE9D5] pb-5">
               <img
                 src={product.images?.[0]}
                 alt={product.title}
                 className="h-20 w-24 shrink-0 rounded-2xl object-cover"
               />
               <div>
-                <span className="rounded-full bg-[#EFE9FA] px-2.5 py-0.5 text-[10px] font-bold text-[#5420A8]">
+                <span className="rounded-full bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-bold text-[#A16207]">
                   {product.category?.name}
                 </span>
-                <h3 className="mt-1 text-sm font-extrabold text-[#19152B]">{product.title}</h3>
-                <p className="mt-1 text-xs text-[#77738A]">
+                <h3 className="mt-1 text-sm font-extrabold text-[#1C1917]">{product.title}</h3>
+                <p className="mt-1 text-xs text-[#6B6559]">
                   Owner: {product.owner?.full_name} &bull; {product.location}
                 </p>
               </div>
             </div>
 
             <div className="mt-5 space-y-2.5 text-sm tabular-nums">
-              <div className="flex justify-between text-[#77738A]">
+              <div className="flex justify-between text-[#6B6559]">
                 <span>Duration</span>
-                <span className="font-bold text-[#19152B]">{pricing.daysCount} days</span>
+                <span className="font-bold text-[#1C1917]">{pricing.daysCount} days</span>
               </div>
-              <div className="flex justify-between text-[#77738A]">
+              <div className="flex justify-between text-[#6B6559]">
                 <span>
                   Rental ({formatCurrency(pricing.dailyRate)} &times; {pricing.daysCount})
                 </span>
-                <span className="font-bold text-[#19152B]">
+                <span className="font-bold text-[#1C1917]">
                   {formatCurrency(pricing.rentalCost)}
                 </span>
               </div>
-              <div className="flex justify-between text-[#77738A]">
+              <div className="flex justify-between text-[#6B6559]">
                 <span>Platform fee (8%)</span>
-                <span className="font-bold text-[#19152B]">
+                <span className="font-bold text-[#1C1917]">
                   {formatCurrency(pricing.platformFee)}
                 </span>
               </div>
@@ -280,7 +280,7 @@ export default function Booking() {
                 <span className="font-bold">{formatCurrency(pricing.securityDeposit)}</span>
               </div>
 
-              <div className="flex justify-between border-t border-[#EAE6F2] pt-3 text-lg font-extrabold text-[#19152B]">
+              <div className="flex justify-between border-t border-[#EFE9D5] pt-3 text-lg font-extrabold text-[#1C1917]">
                 <span>Total Payment</span>
                 <span>{formatCurrency(pricing.totalPayment)}</span>
               </div>
@@ -289,7 +289,7 @@ export default function Booking() {
             <button
               type="submit"
               disabled={submitting || !availability.available || pricing.daysCount <= 0}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#5420A8] py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#43188A] disabled:opacity-50"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FACC15] py-3.5 text-sm font-extrabold text-[#1C1917] shadow-sm transition hover:bg-[#EAB308] disabled:opacity-50"
             >
               <Lock className="h-4 w-4" />
               {submitting
@@ -297,7 +297,7 @@ export default function Booking() {
                 : `Confirm Booking • ${formatCurrency(pricing.totalPayment)}`}
             </button>
 
-            <div className="mt-4 flex items-start gap-2 rounded-2xl bg-[#F8F7FC] p-3.5 text-xs text-[#77738A]">
+            <div className="mt-4 flex items-start gap-2 rounded-2xl bg-[#FEFCE8] p-3.5 text-xs text-[#6B6559]">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A36A]" />
               <span>
                 Your {formatCurrency(pricing.securityDeposit)} deposit is held safely in escrow and refunded automatically upon approved return.

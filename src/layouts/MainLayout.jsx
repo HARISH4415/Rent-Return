@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 
 export default function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F7FC] text-[#19152B]">
+    <div className="flex min-h-screen flex-col bg-[#FFFDF5] text-[#1C1917]">
       <Navbar />
       <main className="flex-1">
         <Outlet />

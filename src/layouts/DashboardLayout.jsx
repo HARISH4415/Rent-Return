@@ -6,7 +6,7 @@ import Sidebar from '../components/Sidebar';
 
 export default function DashboardLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F7FC] text-[#19152B]">
+    <div className="flex min-h-screen flex-col bg-[#FFFDF5] text-[#1C1917]">
       <Navbar />
       <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:px-10">
         <Sidebar />

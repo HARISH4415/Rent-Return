@@ -182,8 +182,8 @@ export default function ProductDetails() {
   if (!product) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h2 className="text-2xl font-extrabold text-[#19152B]">Item not found</h2>
-        <Link to="/explore" className="mt-4 inline-block text-sm font-bold text-[#5420A8] underline">
+        <h2 className="text-2xl font-extrabold text-[#1C1917]">Item not found</h2>
+        <Link to="/explore" className="mt-4 inline-block text-sm font-bold text-[#B45309] underline">
           Back to Explore
         </Link>
       </div>
@@ -197,15 +197,13 @@ export default function ProductDetails() {
     daysCount,
   });
   const isSaved = wishlistIds.includes(product.id);
-  const images = product.images?.length
-    ? product.images
-    : ['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80'];
+  const images = product.images?.length ? product.images : [FALLBACK_PRODUCT_IMAGE];
 
   return (
     <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-10">
       <Link
         to="/explore"
-        className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE6F2] bg-white px-4 py-1.5 text-xs font-bold text-[#77738A] shadow-sm transition hover:text-[#5420A8]"
+        className="inline-flex items-center gap-1.5 rounded-full border border-[#EFE9D5] bg-white px-4 py-1.5 text-xs font-bold text-[#6B6559] shadow-sm transition hover:border-[#EAB308] hover:text-[#1C1917]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Marketplace
@@ -214,8 +212,8 @@ export default function ProductDetails() {
       <div className="mt-6 grid gap-8 lg:grid-cols-12">
         {/* Left: Editorial Gallery & Details */}
         <div className="space-y-6 lg:col-span-7">
-          <div className="overflow-hidden rounded-3xl border border-[#EAE6F2] bg-white p-3.5 shadow-card">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#F8F7FC]">
+          <div className="overflow-hidden rounded-3xl border border-[#EFE9D5] bg-white p-3.5 shadow-card">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#FEFCE8]">
               <img
                 src={images[selectedImage] || images[0]}
                 alt={product.title}
@@ -230,8 +228,8 @@ export default function ProductDetails() {
                 onClick={() => toggleWishlist(product.id)}
                 className={`absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold shadow-md backdrop-blur-md transition ${
                   isSaved
-                    ? 'bg-[#5420A8] text-white'
-                    : 'bg-white/90 text-[#19152B] hover:bg-white'
+                    ? 'bg-[#FACC15] text-[#1C1917]'
+                    : 'bg-white/90 text-[#1C1917] hover:bg-[#FEF9C3]'
                 }`}
               >
                 <Heart className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
@@ -247,7 +245,7 @@ export default function ProductDetails() {
                     onClick={() => setSelectedImage(idx)}
                     className={`h-18 w-24 shrink-0 overflow-hidden rounded-2xl border-2 transition ${
                       selectedImage === idx
-                        ? 'border-[#5420A8]'
+                        ? 'border-[#EAB308]'
                         : 'border-transparent opacity-65 hover:opacity-100'
                     }`}
                   >
@@ -258,43 +256,43 @@ export default function ProductDetails() {
             )}
           </div>
 
-          <div className="rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-card">
+          <div className="rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-card">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#EFE9FA] px-3 py-1 text-xs font-extrabold text-[#5420A8]">
+              <span className="rounded-full bg-[#FEF9C3] px-3 py-1 text-xs font-extrabold text-[#A16207]">
                 {product.category?.name || 'Gear'}
               </span>
-              <span className="rounded-full border border-[#EAE6F2] bg-[#F8F7FC] px-3 py-1 text-xs font-bold text-[#19152B]">
+              <span className="rounded-full border border-[#EFE9D5] bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#1C1917]">
                 Condition: {product.condition}
               </span>
             </div>
 
-            <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#19152B] sm:text-3xl">
+            <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1C1917] sm:text-3xl">
               {product.title}
             </h1>
 
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-[#77738A]">
-              <span className="inline-flex items-center gap-1 font-bold text-[#19152B]">
-                <Star className="h-4 w-4 fill-[#F2A93B] text-[#F2A93B]" />
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-[#6B6559]">
+              <span className="inline-flex items-center gap-1 font-bold text-[#1C1917]">
+                <Star className="h-4 w-4 fill-[#EAB308] text-[#EAB308]" />
                 {Number(product.rating || 4.9).toFixed(1)} ({reviews.length} reviews)
               </span>
               <span className="inline-flex items-center gap-1.5 font-medium">
-                <MapPin className="h-4 w-4 text-[#5420A8]" />
+                <MapPin className="h-4 w-4 text-[#CA8A04]" />
                 {product.location} &bull; {product.distanceMiles} mi away
               </span>
             </div>
 
-            <div className="mt-6 border-t border-[#EAE6F2] pt-5">
-              <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#77738A]">
+            <div className="mt-6 border-t border-[#EFE9D5] pt-5">
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#6B6559]">
                 Description &amp; Included Kit
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#19152B]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#1C1917]">
                 {product.description}
               </p>
             </div>
           </div>
 
           {/* Owner Trust Dossier */}
-          <div className="rounded-3xl border border-[#EAE6F2] bg-white p-6 shadow-card">
+          <div className="rounded-3xl border border-[#EFE9D5] bg-white p-6 shadow-card">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-4">
                 <img
@@ -302,14 +300,14 @@ export default function ProductDetails() {
                     product.owner?.avatar_url ||
                     `https://ui-avatars.com/api/?name=${encodeURIComponent(
                       product.owner?.full_name || 'Owner'
-                    )}&background=5420A8&color=fff`
+                    )}&background=FACC15&color=1C1917`
                   }
                   alt={product.owner?.full_name}
-                  className="h-14 w-14 rounded-2xl object-cover ring-2 ring-[#EFE9FA]"
+                  className="h-14 w-14 rounded-2xl object-cover ring-2 ring-[#FEF9C3]"
                 />
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-extrabold text-[#19152B]">
+                    <h3 className="text-base font-extrabold text-[#1C1917]">
                       {product.owner?.full_name || 'Verified Owner'}
                     </h3>
                     {product.owner?.identity_verified && (
@@ -319,7 +317,7 @@ export default function ProductDetails() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs text-[#77738A]">
+                  <p className="mt-0.5 text-xs text-[#6B6559]">
                     {product.owner?.city} &bull; {product.owner?.rating || 4.9}★ &bull;{' '}
                     {product.owner?.total_reviews || 12} community reviews
                   </p>
@@ -341,16 +339,16 @@ export default function ProductDetails() {
               <button
                 type="button"
                 onClick={openChat}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#5420A8] px-4 py-2.5 text-xs font-bold text-[#5420A8] transition hover:bg-[#EFE9FA]"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#EAB308] bg-[#FEFCE8] px-4 py-2.5 text-xs font-bold text-[#1C1917] transition hover:bg-[#FEF9C3]"
               >
-                <MessageSquare className="h-4 w-4" />
+                <MessageSquare className="h-4 w-4 text-[#CA8A04]" />
                 Chat with Owner
               </button>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-[#EAE6F2] bg-white p-6 shadow-card">
-            <h2 className="mb-3 text-base font-extrabold text-[#19152B]">Pickup Area</h2>
+          <div className="rounded-3xl border border-[#EFE9D5] bg-white p-6 shadow-card">
+            <h2 className="mb-3 text-base font-extrabold text-[#1C1917]">Pickup Area</h2>
             <LocationMap
               locationLabel={product.location}
               latitude={product.latitude}
@@ -361,14 +359,14 @@ export default function ProductDetails() {
           </div>
 
           {/* Reviews */}
-          <div className="rounded-3xl border border-[#EAE6F2] bg-white p-6 shadow-card">
-            <h2 className="text-lg font-extrabold text-[#19152B]">
+          <div className="rounded-3xl border border-[#EFE9D5] bg-white p-6 shadow-card">
+            <h2 className="text-lg font-extrabold text-[#1C1917]">
               Verified Reviews ({reviews.length})
             </h2>
 
-            <form onSubmit={handleReviewSubmit} className="mt-4 rounded-2xl bg-[#F8F7FC] p-4">
+            <form onSubmit={handleReviewSubmit} className="mt-4 rounded-2xl bg-[#FEFCE8] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#19152B]">Write a Review</span>
+                <span className="text-xs font-bold text-[#1C1917]">Write a Review</span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
@@ -380,8 +378,8 @@ export default function ProductDetails() {
                       <Star
                         className={`h-4 w-4 ${
                           star <= reviewRating
-                            ? 'fill-[#F2A93B] text-[#F2A93B]'
-                            : 'text-[#EAE6F2]'
+                            ? 'fill-[#EAB308] text-[#EAB308]'
+                            : 'text-[#EFE9D5]'
                         }`}
                       />
                     </button>
@@ -394,12 +392,12 @@ export default function ProductDetails() {
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="Share how this item performed for your project..."
-                  className="flex-1 rounded-xl border border-[#EAE6F2] bg-white px-3.5 py-2 text-sm outline-none focus:border-[#5420A8]"
+                  className="flex-1 rounded-xl border border-[#EFE9D5] bg-white px-3.5 py-2 text-sm outline-none focus:border-[#EAB308]"
                 />
                 <button
                   type="submit"
                   disabled={submittingReview}
-                  className="rounded-xl bg-[#5420A8] px-4 py-2 text-xs font-bold text-white hover:bg-[#43188A]"
+                  className="rounded-xl bg-[#FACC15] px-4 py-2 text-xs font-extrabold text-[#1C1917] hover:bg-[#EAB308]"
                 >
                   Post
                 </button>
@@ -408,10 +406,10 @@ export default function ProductDetails() {
 
             <div className="mt-5 space-y-4">
               {reviews.length === 0 ? (
-                <p className="text-sm text-[#77738A]">No reviews yet.</p>
+                <p className="text-sm text-[#6B6559]">No reviews yet.</p>
               ) : (
                 reviews.map((rev) => (
-                  <div key={rev.id} className="border-b border-[#EAE6F2] pb-4 last:border-0">
+                  <div key={rev.id} className="border-b border-[#EFE9D5] pb-4 last:border-0">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <img
@@ -419,25 +417,25 @@ export default function ProductDetails() {
                             rev.reviewer?.avatar_url ||
                             `https://ui-avatars.com/api/?name=${encodeURIComponent(
                               rev.reviewer?.full_name || 'User'
-                            )}&background=7C3AED&color=fff`
+                            )}&background=FACC15&color=1C1917`
                           }
                           alt=""
                           className="h-8 w-8 rounded-full object-cover"
                         />
                         <div>
-                          <p className="text-sm font-bold text-[#19152B]">
+                          <p className="text-sm font-bold text-[#1C1917]">
                             {rev.reviewer?.full_name || 'Member'}
                           </p>
-                          <p className="text-[11px] text-[#77738A]">{formatDate(rev.created_at)}</p>
+                          <p className="text-[11px] text-[#6B6559]">{formatDate(rev.created_at)}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-0.5">
                         {[...Array(rev.rating)].map((_, i) => (
-                          <Star key={i} className="h-3.5 w-3.5 fill-[#F2A93B] text-[#F2A93B]" />
+                          <Star key={i} className="h-3.5 w-3.5 fill-[#EAB308] text-[#EAB308]" />
                         ))}
                       </div>
                     </div>
-                    <p className="mt-2 text-sm text-[#19152B]">{rev.comment}</p>
+                    <p className="mt-2 text-sm text-[#1C1917]">{rev.comment}</p>
                   </div>
                 ))
               )}
@@ -447,22 +445,22 @@ export default function ProductDetails() {
 
         {/* Right: Sticky Checkout Card */}
         <div className="lg:col-span-5">
-          <div className="sticky top-24 rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-card">
-            <div className="flex items-baseline justify-between border-b border-[#EAE6F2] pb-5">
+          <div className="sticky top-24 rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-card">
+            <div className="flex items-baseline justify-between border-b border-[#EFE9D5] pb-5">
               <div>
-                <span className="text-3xl font-extrabold tabular-nums text-[#19152B]">
+                <span className="text-3xl font-extrabold tabular-nums text-[#1C1917]">
                   {formatCurrency(product.price_per_day)}
                 </span>
-                <span className="text-sm font-medium text-[#77738A]"> / day</span>
+                <span className="text-sm font-medium text-[#6B6559]"> / day</span>
               </div>
-              <span className="rounded-full bg-[#EFE9FA] px-3 py-1 text-xs font-bold text-[#5420A8]">
+              <span className="rounded-full bg-[#FEF9C3] px-3 py-1 text-xs font-bold text-[#A16207]">
                 {formatCurrency(product.security_deposit)} refundable deposit
               </span>
             </div>
 
             <div className="mt-5 grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Pickup</label>
+                <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Pickup</label>
                 <input
                   type="date"
                   min={today}
@@ -471,17 +469,17 @@ export default function ProductDetails() {
                     setStartDate(e.target.value);
                     if (e.target.value > endDate) setEndDate(e.target.value);
                   }}
-                  className="w-full rounded-2xl border border-[#EAE6F2] px-3.5 py-2.5 text-sm font-medium outline-none focus:border-[#5420A8]"
+                  className="w-full rounded-2xl border border-[#EFE9D5] px-3.5 py-2.5 text-sm font-medium outline-none focus:border-[#EAB308]"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Return</label>
+                <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Return</label>
                 <input
                   type="date"
                   min={startDate || today}
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full rounded-2xl border border-[#EAE6F2] px-3.5 py-2.5 text-sm font-medium outline-none focus:border-[#5420A8]"
+                  className="w-full rounded-2xl border border-[#EFE9D5] px-3.5 py-2.5 text-sm font-medium outline-none focus:border-[#EAB308]"
                 />
               </div>
             </div>
@@ -493,16 +491,16 @@ export default function ProductDetails() {
             )}
 
             {productBookings.length > 0 && (
-              <div className="mt-4 rounded-2xl bg-[#F8F7FC] p-3.5">
-                <p className="flex items-center gap-1.5 text-xs font-bold text-[#19152B]">
-                  <Calendar className="h-3.5 w-3.5 text-[#5420A8]" />
+              <div className="mt-4 rounded-2xl bg-[#FEFCE8] p-3.5">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-[#1C1917]">
+                  <Calendar className="h-3.5 w-3.5 text-[#CA8A04]" />
                   Already Reserved Dates
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {productBookings.map((b) => (
                     <span
                       key={b.id}
-                      className="rounded-full border border-[#EAE6F2] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#77738A]"
+                      className="rounded-full border border-[#EFE9D5] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#6B6559]"
                     >
                       {formatDate(b.start_date)} – {formatDate(b.end_date)}
                     </span>
@@ -511,19 +509,19 @@ export default function ProductDetails() {
               </div>
             )}
 
-            <div className="mt-5 space-y-2.5 border-t border-[#EAE6F2] pt-4 text-sm tabular-nums">
-              <div className="flex justify-between text-[#77738A]">
+            <div className="mt-5 space-y-2.5 border-t border-[#EFE9D5] pt-4 text-sm tabular-nums">
+              <div className="flex justify-between text-[#6B6559]">
                 <span>
                   {formatCurrency(product.price_per_day)} &times; {pricing.daysCount}{' '}
                   {pricing.daysCount === 1 ? 'day' : 'days'}
                 </span>
-                <span className="font-bold text-[#19152B]">
+                <span className="font-bold text-[#1C1917]">
                   {formatCurrency(pricing.rentalCost)}
                 </span>
               </div>
-              <div className="flex justify-between text-[#77738A]">
+              <div className="flex justify-between text-[#6B6559]">
                 <span>Platform fee (8%)</span>
-                <span className="font-bold text-[#19152B]">
+                <span className="font-bold text-[#1C1917]">
                   {formatCurrency(pricing.platformFee)}
                 </span>
               </div>
@@ -531,7 +529,7 @@ export default function ProductDetails() {
                 <span>Refundable security deposit</span>
                 <span className="font-bold">{formatCurrency(pricing.securityDeposit)}</span>
               </div>
-              <div className="flex justify-between border-t border-[#EAE6F2] pt-3 text-base font-extrabold text-[#19152B]">
+              <div className="flex justify-between border-t border-[#EFE9D5] pt-3 text-base font-extrabold text-[#1C1917]">
                 <span>Total Due Today</span>
                 <span>{formatCurrency(pricing.totalPayment)}</span>
               </div>
@@ -542,16 +540,16 @@ export default function ProductDetails() {
                 type="button"
                 onClick={handleRequestRent}
                 disabled={daysCount <= 0 || !availability.available}
-                className="w-full rounded-2xl bg-[#5420A8] py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#43188A] disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-2xl bg-[#FACC15] py-3.5 text-sm font-extrabold text-[#1C1917] shadow-sm transition hover:bg-[#EAB308] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Request to Rent
               </button>
               <button
                 type="button"
                 onClick={openChat}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#EAE6F2] py-3 text-sm font-bold text-[#19152B] transition hover:border-[#7C3AED] hover:text-[#5420A8]"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#EFE9D5] py-3 text-sm font-bold text-[#1C1917] transition hover:border-[#EAB308] hover:bg-[#FEFCE8]"
               >
-                <MessageSquare className="h-4 w-4" />
+                <MessageSquare className="h-4 w-4 text-[#CA8A04]" />
                 Chat with Owner
               </button>
             </div>
@@ -561,18 +559,18 @@ export default function ProductDetails() {
 
       {/* Chat Modal */}
       {chatOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#19152B]/65 p-4 backdrop-blur-md">
-          <div className="flex h-[480px] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-[#EAE6F2] bg-white shadow-float">
-            <div className="flex items-center justify-between border-b border-[#EAE6F2] bg-[#F8F7FC] px-5 py-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/60 p-4 backdrop-blur-md">
+          <div className="flex h-[480px] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-[#EFE9D5] bg-white shadow-float">
+            <div className="flex items-center justify-between border-b border-[#EFE9D5] bg-[#FEFCE8] px-5 py-4">
               <div>
-                <p className="text-sm font-extrabold text-[#19152B]">
+                <p className="text-sm font-extrabold text-[#1C1917]">
                   Chat with {product.owner?.full_name}
                 </p>
-                <p className="truncate text-xs text-[#77738A]">{product.title}</p>
+                <p className="truncate text-xs text-[#6B6559]">{product.title}</p>
               </div>
               <button
                 onClick={() => setChatOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#77738A]"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#6B6559]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -580,7 +578,7 @@ export default function ProductDetails() {
 
             <div className="flex-1 space-y-3 overflow-y-auto p-4">
               {messages.length === 0 ? (
-                <p className="py-12 text-center text-xs text-[#77738A]">
+                <p className="py-12 text-center text-xs text-[#6B6559]">
                   Ask about accessories, pickup timing, or condition before booking.
                 </p>
               ) : (
@@ -594,13 +592,13 @@ export default function ProductDetails() {
                       <div
                         className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm ${
                           isMine
-                            ? 'bg-[#5420A8] text-white'
-                            : 'bg-[#F8F7FC] text-[#19152B]'
+                            ? 'bg-[#FACC15] font-semibold text-[#1C1917]'
+                            : 'bg-[#FEFCE8] text-[#1C1917]'
                         }`}
                       >
                         {m.body}
                       </div>
-                      <span className="mt-1 text-[10px] text-[#77738A]">
+                      <span className="mt-1 text-[10px] text-[#6B6559]">
                         {formatDateTime(m.created_at)}
                       </span>
                     </div>
@@ -611,18 +609,18 @@ export default function ProductDetails() {
 
             <form
               onSubmit={handleSendMessage}
-              className="flex gap-2 border-t border-[#EAE6F2] p-3"
+              className="flex gap-2 border-t border-[#EFE9D5] p-3"
             >
               <input
                 type="text"
                 value={messageText}
                 onChange={(e) => setMessageText(e.target.value)}
                 placeholder="Write a message..."
-                className="flex-1 rounded-2xl border border-[#EAE6F2] px-3.5 py-2 text-sm outline-none focus:border-[#5420A8]"
+                className="flex-1 rounded-2xl border border-[#EFE9D5] px-3.5 py-2 text-sm outline-none focus:border-[#EAB308]"
               />
               <button
                 type="submit"
-                className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#5420A8] text-white hover:bg-[#43188A]"
+                className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FACC15] text-[#1C1917] hover:bg-[#EAB308]"
               >
                 <Send className="h-4 w-4" />
               </button>

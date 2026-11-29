@@ -26,7 +26,7 @@ function BeforeAfterComparator({ beforeSrc, afterSrc }) {
 
   return (
     <div className="space-y-2">
-      <div className="relative h-56 w-full overflow-hidden rounded-2xl border border-[#EAE6F2] bg-[#F8F7FC]">
+      <div className="relative h-56 w-full overflow-hidden rounded-2xl border border-[#EFE9D5] bg-[#FEFCE8]">
         <img
           src={afterSrc}
           alt="After return"
@@ -50,21 +50,21 @@ function BeforeAfterComparator({ beforeSrc, afterSrc }) {
         <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-sm">
           Before
         </span>
-        <span className="absolute right-3 top-3 rounded-full bg-[#5420A8]/90 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-sm">
+        <span className="absolute right-3 top-3 rounded-full bg-[#FACC15] px-2.5 py-0.5 text-[11px] font-bold text-[#1C1917] shadow-sm">
           After Return
         </span>
       </div>
       <div className="flex items-center gap-3">
-        <SlidersHorizontal className="h-3.5 w-3.5 text-[#5420A8]" />
+        <SlidersHorizontal className="h-3.5 w-3.5 text-[#CA8A04]" />
         <input
           type="range"
           min={5}
           max={95}
           value={sliderPos}
           onChange={(e) => setSliderPos(Number(e.target.value))}
-          className="w-full accent-[#5420A8]"
+          className="w-full accent-[#EAB308]"
         />
-        <span className="text-[11px] font-bold text-[#77738A]">Slide to compare</span>
+        <span className="text-[11px] font-bold text-[#6B6559]">Slide to compare</span>
       </div>
     </div>
   );
@@ -136,19 +136,19 @@ export default function Returns() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#7C3AED]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#B45309]">
             {isLender ? 'Lender Inspection Queue' : 'Borrower Return Tracking'}
           </span>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#19152B]">
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#1C1917]">
             {isLender ? 'Return Inspections' : 'My Returns'}
           </h1>
         </div>
 
-        <div className="inline-flex rounded-full border border-[#EAE6F2] bg-white p-1">
+        <div className="inline-flex rounded-full border border-[#EFE9D5] bg-white p-1">
           <button
             onClick={() => setCompareMode('split')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-              compareMode === 'split' ? 'bg-[#5420A8] text-white' : 'text-[#77738A]'
+              compareMode === 'split' ? 'bg-[#FACC15] text-[#1C1917]' : 'text-[#6B6559]'
             }`}
           >
             Side-by-Side
@@ -156,7 +156,7 @@ export default function Returns() {
           <button
             onClick={() => setCompareMode('slider')}
             className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-              compareMode === 'slider' ? 'bg-[#5420A8] text-white' : 'text-[#77738A]'
+              compareMode === 'slider' ? 'bg-[#FACC15] text-[#1C1917]' : 'text-[#6B6559]'
             }`}
           >
             Interactive Slider
@@ -170,8 +170,8 @@ export default function Returns() {
           onClick={() => setTab('pending')}
           className={`rounded-full px-4 py-2 text-xs font-bold transition ${
             tab === 'pending'
-              ? 'bg-[#5420A8] text-white shadow-sm'
-              : 'border border-[#EAE6F2] bg-white text-[#77738A]'
+              ? 'bg-[#FACC15] text-[#1C1917] shadow-sm'
+              : 'border border-[#EFE9D5] bg-white text-[#6B6559]'
           }`}
         >
           Pending Inspection ({pendingReturns.length})
@@ -180,8 +180,8 @@ export default function Returns() {
           onClick={() => setTab('completed')}
           className={`rounded-full px-4 py-2 text-xs font-bold transition ${
             tab === 'completed'
-              ? 'bg-[#5420A8] text-white shadow-sm'
-              : 'border border-[#EAE6F2] bg-white text-[#77738A]'
+              ? 'bg-[#FACC15] text-[#1C1917] shadow-sm'
+              : 'border border-[#EFE9D5] bg-white text-[#6B6559]'
           }`}
         >
           Completed ({completedReturns.length})
@@ -191,21 +191,21 @@ export default function Returns() {
       {loading ? (
         <div className="h-56 animate-pulse rounded-3xl bg-white" />
       ) : displayed.length === 0 ? (
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-12 text-center shadow-card">
-          <p className="font-extrabold text-[#19152B]">No {tab} returns right now</p>
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-12 text-center shadow-card">
+          <p className="font-extrabold text-[#1C1917]">No {tab} returns right now</p>
         </div>
       ) : (
         <div className="space-y-5">
           {displayed.map((ret) => {
-            const isLender = ret.lender_id === user?.id;
+            const isItemLender = ret.lender_id === user?.id;
             const beforeImg = ret.before_photos?.[0] || ret.product?.images?.[0];
             const afterImg = ret.after_photos?.[0] || ret.product?.images?.[0];
             return (
               <div
                 key={ret.id}
-                className="rounded-3xl border border-[#EAE6F2] bg-white p-6 shadow-card"
+                className="rounded-3xl border border-[#EFE9D5] bg-white p-6 shadow-card"
               >
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#EAE6F2] pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#EFE9D5] pb-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span
@@ -215,16 +215,16 @@ export default function Returns() {
                       >
                         {formatStatusLabel(ret.approval_status)}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs text-[#77738A]">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#6B6559]">
                         <Clock className="h-3.5 w-3.5" />
                         {formatDateTime(ret.return_timestamp)}
                       </span>
                     </div>
 
-                    <h3 className="mt-2 text-lg font-extrabold text-[#19152B]">
+                    <h3 className="mt-2 text-lg font-extrabold text-[#1C1917]">
                       {ret.product?.title || 'Rental Item'}
                     </h3>
-                    <p className="text-xs text-[#77738A]">
+                    <p className="text-xs text-[#6B6559]">
                       Borrower: <strong>{ret.borrower?.full_name}</strong> &bull; Condition:{' '}
                       <strong>{ret.condition_status}</strong>
                     </p>
@@ -246,8 +246,8 @@ export default function Returns() {
                     <BeforeAfterComparator beforeSrc={beforeImg} afterSrc={afterImg} />
                   ) : (
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="rounded-2xl border border-[#EAE6F2] bg-[#F8F7FC] p-3">
-                        <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-[#77738A]">
+                      <div className="rounded-2xl border border-[#EFE9D5] bg-[#FEFCE8] p-3">
+                        <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-[#6B6559]">
                           Before Rental
                         </p>
                         <img
@@ -256,8 +256,8 @@ export default function Returns() {
                           className="h-44 w-full rounded-xl object-cover"
                         />
                       </div>
-                      <div className="rounded-2xl border border-[#EAE6F2] bg-[#F8F7FC] p-3">
-                        <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-[#5420A8]">
+                      <div className="rounded-2xl border border-[#FDE68A] bg-[#FEFCE8] p-3">
+                        <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-[#B45309]">
                           After Return
                         </p>
                         <img
@@ -271,7 +271,7 @@ export default function Returns() {
                 </div>
 
                 {ret.borrower_notes && (
-                  <p className="mt-4 rounded-2xl bg-[#F8F7FC] p-3.5 text-xs text-[#19152B]">
+                  <p className="mt-4 rounded-2xl bg-[#FEFCE8] p-3.5 text-xs text-[#1C1917]">
                     <strong>Borrower Notes:</strong> {ret.borrower_notes}
                   </p>
                 )}
@@ -282,7 +282,7 @@ export default function Returns() {
                   </p>
                 )}
 
-                {ret.approval_status === 'pending' && isLender && (
+                {ret.approval_status === 'pending' && isItemLender && (
                   <div className="mt-5 flex flex-wrap gap-3">
                     <button
                       onClick={() => handleApprove(ret)}
@@ -307,26 +307,26 @@ export default function Returns() {
       )}
 
       {disputeTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#19152B]/65 p-4 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/60 p-4 backdrop-blur-md">
           <form
             onSubmit={handleDisputeSubmit}
-            className="relative w-full max-w-md rounded-3xl bg-white p-7 shadow-float"
+            className="relative w-full max-w-md rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-float"
           >
             <button
               type="button"
               onClick={() => setDisputeTarget(null)}
-              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F8F7FC] text-[#77738A]"
+              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#FEFCE8] text-[#6B6559] hover:text-[#1C1917]"
             >
               <X className="h-4 w-4" />
             </button>
-            <h3 className="text-lg font-extrabold text-[#19152B]">Report Condition Dispute</h3>
+            <h3 className="text-lg font-extrabold text-[#1C1917]">Report Condition Dispute</h3>
             <div className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#19152B]">Reason</label>
+                <label className="mb-1 block text-xs font-bold text-[#1C1917]">Reason</label>
                 <select
                   value={disputeReason}
                   onChange={(e) => setDisputeReason(e.target.value)}
-                  className="w-full rounded-2xl border border-[#EAE6F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                  className="w-full rounded-2xl border border-[#EFE9D5] px-3.5 py-2.5 text-sm outline-none focus:border-[#EAB308]"
                 >
                   <option value="Item returned damaged or missing parts">
                     Item returned damaged or missing parts
@@ -340,14 +340,14 @@ export default function Returns() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#19152B]">Details</label>
+                <label className="mb-1 block text-xs font-bold text-[#1C1917]">Details</label>
                 <textarea
                   rows={3}
                   required
                   value={disputeDescription}
                   onChange={(e) => setDisputeDescription(e.target.value)}
                   placeholder="Describe the condition discrepancy..."
-                  className="w-full rounded-2xl border border-[#EAE6F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                  className="w-full rounded-2xl border border-[#EFE9D5] px-3.5 py-2.5 text-sm outline-none focus:border-[#EAB308]"
                 />
               </div>
               <button

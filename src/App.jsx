@@ -27,8 +27,8 @@ export default function App() {
             duration: 3500,
             style: {
               borderRadius: '12px',
-              background: '#19152B',
-              color: '#FFFFFF',
+              background: '#1C1917',
+              color: '#FEFCE8',
               fontSize: '13px',
               fontWeight: 600,
             },

@@ -15,7 +15,7 @@ export default function BookingCard({ booking, role = 'borrower', actions }) {
   const stepIndex = LIFECYCLE_STEPS.indexOf(booking.status);
 
   return (
-    <div className="rounded-3xl border border-[#EAE6F2] bg-white p-5 shadow-card transition hover:border-[#7C3AED]/30">
+    <div className="rounded-3xl border border-[#EFE9D5] bg-white p-5 shadow-card transition hover:border-[#EAB308]">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Link to={`/products/${booking.product_id}`} className="shrink-0">
@@ -38,33 +38,33 @@ export default function BookingCard({ booking, role = 'borrower', actions }) {
               >
                 {formatStatusLabel(booking.status)}
               </span>
-              <span className="font-mono text-[11px] text-[#77738A]">
+              <span className="font-mono text-[11px] text-[#6B6559]">
                 #{booking.id.slice(-6).toUpperCase()}
               </span>
             </div>
 
             <Link
               to={`/products/${booking.product_id}`}
-              className="block text-base font-extrabold text-[#19152B] hover:text-[#5420A8]"
+              className="block text-base font-extrabold text-[#1C1917] hover:text-[#B45309]"
             >
               {product?.title || 'Rental Item'}
             </Link>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#77738A]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6B6559]">
               <span className="inline-flex items-center gap-1.5 font-medium">
-                <Calendar className="h-3.5 w-3.5 text-[#5420A8]" />
+                <Calendar className="h-3.5 w-3.5 text-[#CA8A04]" />
                 {formatDate(booking.start_date)} &rarr; {formatDate(booking.end_date)} ({booking.days_count}d)
               </span>
               {product?.location && (
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-[#7C3AED]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#CA8A04]" />
                   {product.location}
                 </span>
               )}
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
-              <span className="font-extrabold tabular-nums text-[#19152B]">
+              <span className="font-extrabold tabular-nums text-[#1C1917]">
                 Total: {formatCurrency(booking.total_amount)}
               </span>
               <span className="inline-flex items-center gap-1 font-semibold text-[#16A36A]">
@@ -73,9 +73,9 @@ export default function BookingCard({ booking, role = 'borrower', actions }) {
                 {formatStatusLabel(booking.deposit?.status || 'held')})
               </span>
               {counterparty && (
-                <span className="text-[#77738A]">
+                <span className="text-[#6B6559]">
                   {role === 'borrower' ? 'Owner' : 'Borrower'}:{' '}
-                  <strong className="text-[#19152B]">{counterparty.full_name}</strong>
+                  <strong className="text-[#1C1917]">{counterparty.full_name}</strong>
                 </span>
               )}
             </div>
@@ -91,18 +91,18 @@ export default function BookingCard({ booking, role = 'borrower', actions }) {
 
       {/* Subtle Lifecycle Progress Bar */}
       {stepIndex >= 0 && (
-        <div className="mt-4 border-t border-[#EAE6F2] pt-3">
+        <div className="mt-4 border-t border-[#EFE9D5] pt-3">
           <div className="grid grid-cols-5 gap-1.5">
             {LIFECYCLE_STEPS.map((st, idx) => (
               <div key={st} className="space-y-1">
                 <div
                   className={`h-1.5 rounded-full transition-all ${
-                    idx <= stepIndex ? 'bg-[#5420A8]' : 'bg-[#EAE6F2]'
+                    idx <= stepIndex ? 'bg-[#EAB308]' : 'bg-[#EFE9D5]'
                   }`}
                 />
                 <p
-                  className={`hidden text-[10px] font-semibold sm:block ${
-                    idx <= stepIndex ? 'text-[#5420A8]' : 'text-[#77738A]'
+                  className={`hidden text-[10px] font-bold sm:block ${
+                    idx <= stepIndex ? 'text-[#A16207]' : 'text-[#6B6559]'
                   }`}
                 >
                   {formatStatusLabel(st)}

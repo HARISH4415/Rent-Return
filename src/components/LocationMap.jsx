@@ -37,20 +37,20 @@ function StaticRadiusFallback({ locationLabel, latitude, longitude, products, he
 
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl border border-[#EAE6F2] bg-[#F3EEFF]/65 p-5 ${height}`}
+      className={`relative overflow-hidden rounded-3xl border border-[#EFE9D5] bg-[#FEFCE8] p-5 ${height}`}
     >
-      <div className="dot-pattern absolute inset-0 opacity-60" />
+      <div className="dot-pattern absolute inset-0 opacity-70" />
       <div className="relative z-10 flex h-full flex-col justify-between">
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE6F2] bg-white px-3.5 py-1.5 text-xs font-bold text-[#19152B] shadow-sm">
-            <Navigation className="h-3.5 w-3.5 text-[#5420A8]" />
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#EFE9D5] bg-white px-3.5 py-1.5 text-xs font-bold text-[#1C1917] shadow-sm">
+            <Navigation className="h-3.5 w-3.5 text-[#CA8A04]" />
             {locationLabel} Zone
           </div>
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#5420A8] shadow-sm transition hover:bg-[#5420A8] hover:text-white"
+            className="inline-flex items-center gap-1 rounded-full bg-[#FACC15] px-3.5 py-1.5 text-xs font-extrabold text-[#1C1917] shadow-sm transition hover:bg-[#EAB308]"
           >
             Open Google Maps
             <ExternalLink className="h-3 w-3" />
@@ -61,12 +61,12 @@ function StaticRadiusFallback({ locationLabel, latitude, longitude, products, he
           {pins.map((pin) => (
             <div
               key={pin.id}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#5420A8]/20 bg-white px-3.5 py-1.5 text-xs font-bold text-[#19152B] shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE047] bg-white px-3.5 py-1.5 text-xs font-bold text-[#1C1917] shadow-sm"
             >
-              <MapPin className="h-3.5 w-3.5 text-[#5420A8]" />
+              <MapPin className="h-3.5 w-3.5 text-[#CA8A04]" />
               <span className="max-w-[140px] truncate">{pin.location || pin.title}</span>
               {pin.price_per_day && (
-                <span className="rounded-full bg-[#EFE9FA] px-2 py-0.5 text-[11px] font-extrabold text-[#5420A8]">
+                <span className="rounded-full bg-[#FEF9C3] px-2 py-0.5 text-[11px] font-extrabold text-[#A16207]">
                   {formatCurrency(pin.price_per_day)}/d
                 </span>
               )}
@@ -74,7 +74,7 @@ function StaticRadiusFallback({ locationLabel, latitude, longitude, products, he
           ))}
         </div>
 
-        <p className="text-center text-[11px] font-medium text-[#77738A]">
+        <p className="text-center text-[11px] font-medium text-[#6B6559]">
           Approximate pickup radius shown &bull; Exact address shared upon booking confirmation
         </p>
       </div>
@@ -93,7 +93,7 @@ export default function LocationMap({
     const query = encodeURIComponent(`${latitude},${longitude}`);
     const embedSrc = `https://www.google.com/maps/embed/v1/place?key=${MAPS_KEY}&q=${query}&zoom=13`;
     return (
-      <div className={`overflow-hidden rounded-3xl border border-[#EAE6F2] bg-white ${height}`}>
+      <div className={`overflow-hidden rounded-3xl border border-[#EFE9D5] bg-white ${height}`}>
         <iframe
           title={`Map for ${locationLabel}`}
           src={embedSrc}
@@ -125,7 +125,7 @@ export default function LocationMap({
       }
     >
       <div
-        className={`relative overflow-hidden rounded-3xl border border-[#EAE6F2] bg-white shadow-card ${height}`}
+        className={`relative overflow-hidden rounded-3xl border border-[#EFE9D5] bg-white shadow-card ${height}`}
       >
         <Map center={[centerLng, centerLat]} zoom={11.5} theme="light">
           <MapControls position="bottom-right" showZoom showCompass showLocate />
@@ -137,7 +137,7 @@ export default function LocationMap({
               latitude={Number(pin.latitude)}
             >
               <MarkerContent>
-                <div className="flex items-center gap-1 rounded-full border border-white bg-[#5420A8] px-2.5 py-1 text-[11px] font-extrabold text-white shadow-md transition hover:scale-105 hover:bg-[#7C3AED]">
+                <div className="flex items-center gap-1 rounded-full border border-[#1C1917]/20 bg-[#FACC15] px-2.5 py-1 text-[11px] font-extrabold text-[#1C1917] shadow-md transition hover:scale-105 hover:bg-[#EAB308]">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="tabular-nums">
                     {pin.price_per_day ? `${formatCurrency(pin.price_per_day)}/d` : pin.location}
@@ -146,7 +146,7 @@ export default function LocationMap({
               </MarkerContent>
 
               {pin.price_per_day && (
-                <MarkerPopup closeButton className="w-60 overflow-hidden rounded-2xl border border-[#EAE6F2] bg-white p-0 shadow-float">
+                <MarkerPopup closeButton className="w-60 overflow-hidden rounded-2xl border border-[#EFE9D5] bg-white p-0 shadow-float">
                   <Link to={`/products/${pin.id}`} className="block">
                     <img
                       src={pin.images?.[0] || FALLBACK_PRODUCT_IMAGE}
@@ -158,13 +158,13 @@ export default function LocationMap({
                       className="h-28 w-full object-cover"
                     />
                     <div className="p-3">
-                      <p className="line-clamp-1 text-xs font-extrabold text-[#19152B]">
+                      <p className="line-clamp-1 text-xs font-extrabold text-[#1C1917]">
                         {pin.title}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#77738A]">{pin.location}</p>
-                      <p className="mt-1.5 text-sm font-extrabold tabular-nums text-[#5420A8]">
+                      <p className="mt-0.5 text-[11px] text-[#6B6559]">{pin.location}</p>
+                      <p className="mt-1.5 text-sm font-extrabold tabular-nums text-[#B45309]">
                         {formatCurrency(pin.price_per_day)}
-                        <span className="text-xs font-medium text-[#77738A]"> / day</span>
+                        <span className="text-xs font-medium text-[#6B6559]"> / day</span>
                       </p>
                     </div>
                   </Link>
@@ -174,8 +174,8 @@ export default function LocationMap({
           ))}
         </Map>
 
-        <div className="pointer-events-none absolute left-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#EAE6F2] bg-white/95 px-3 py-1.5 text-xs font-bold text-[#19152B] shadow-sm backdrop-blur-sm">
-          <Navigation className="h-3.5 w-3.5 text-[#5420A8]" />
+        <div className="pointer-events-none absolute left-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#EFE9D5] bg-white/95 px-3 py-1.5 text-xs font-bold text-[#1C1917] shadow-sm backdrop-blur-sm">
+          <Navigation className="h-3.5 w-3.5 text-[#CA8A04]" />
           {locationLabel} &bull; {mapPins.length} pins
         </div>
       </div>

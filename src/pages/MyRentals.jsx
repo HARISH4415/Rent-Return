@@ -115,16 +115,16 @@ export default function MyRentals() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#7C3AED]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#B45309]">
             Borrower Dashboard
           </span>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#19152B]">
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#1C1917]">
             My Rentals
           </h1>
         </div>
         <Link
           to="/explore"
-          className="inline-flex items-center justify-center rounded-full bg-[#5420A8] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#43188A]"
+          className="inline-flex items-center justify-center rounded-full bg-[#FACC15] px-5 py-2.5 text-xs font-bold text-[#1C1917] shadow-sm transition hover:bg-[#EAB308]"
         >
           Browse More Gear
         </Link>
@@ -132,20 +132,20 @@ export default function MyRentals() {
 
       {/* Bento Stats */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-5 shadow-card">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#77738A]">Ongoing</p>
-          <p className="mt-2 text-3xl font-extrabold tabular-nums text-[#5420A8]">
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-5 shadow-card">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#6B6559]">Ongoing</p>
+          <p className="mt-2 text-3xl font-extrabold tabular-nums text-[#B45309]">
             {ongoing.length}
           </p>
         </div>
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-5 shadow-card">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#77738A]">Upcoming</p>
-          <p className="mt-2 text-3xl font-extrabold tabular-nums text-[#19152B]">
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-5 shadow-card">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#6B6559]">Upcoming</p>
+          <p className="mt-2 text-3xl font-extrabold tabular-nums text-[#1C1917]">
             {upcoming.length}
           </p>
         </div>
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-5 shadow-card">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#77738A]">Completed</p>
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-5 shadow-card">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#6B6559]">Completed</p>
           <p className="mt-2 text-3xl font-extrabold tabular-nums text-[#16A36A]">
             {completed.length}
           </p>
@@ -165,8 +165,8 @@ export default function MyRentals() {
             onClick={() => setTab(t.key)}
             className={`rounded-full px-4 py-2 text-xs font-bold transition ${
               tab === t.key
-                ? 'bg-[#5420A8] text-white shadow-sm'
-                : 'border border-[#EAE6F2] bg-white text-[#77738A] hover:text-[#19152B]'
+                ? 'bg-[#FACC15] text-[#1C1917] shadow-sm'
+                : 'border border-[#EFE9D5] bg-white text-[#6B6559] hover:text-[#1C1917]'
             }`}
           >
             {t.label}
@@ -177,10 +177,10 @@ export default function MyRentals() {
       {loading ? (
         <div className="h-48 animate-pulse rounded-3xl bg-white" />
       ) : visibleList.length === 0 ? (
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-12 text-center shadow-card">
-          <Package className="mx-auto h-10 w-10 text-[#77738A]" />
-          <p className="mt-3 font-extrabold text-[#19152B]">No rentals in this view</p>
-          <Link to="/explore" className="mt-3 inline-block text-sm font-bold text-[#5420A8] underline">
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-12 text-center shadow-card">
+          <Package className="mx-auto h-10 w-10 text-[#6B6559]" />
+          <p className="mt-3 font-extrabold text-[#1C1917]">No rentals in this view</p>
+          <Link to="/explore" className="mt-3 inline-block text-sm font-bold text-[#B45309] underline">
             Find something to borrow
           </Link>
         </div>
@@ -193,14 +193,14 @@ export default function MyRentals() {
               role="borrower"
               actions={
                 <>
-                  <div className="flex items-center gap-1 rounded-full bg-[#F8F7FC] px-3 py-1 text-xs font-bold text-[#77738A]">
-                    <Clock className="h-3.5 w-3.5 text-[#F2A93B]" />
+                  <div className="flex items-center gap-1 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#6B6559]">
+                    <Clock className="h-3.5 w-3.5 text-[#CA8A04]" />
                     Due: {formatDate(b.end_date)}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button
                       onClick={() => setDetailBooking(b)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#EAE6F2] px-3.5 py-1.5 text-xs font-bold text-[#19152B] hover:bg-[#F8F7FC]"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#EFE9D5] px-3.5 py-1.5 text-xs font-bold text-[#1C1917] hover:bg-[#FEFCE8]"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       Details
@@ -212,7 +212,7 @@ export default function MyRentals() {
                           setReturnBooking(b);
                           setAfterPhotos(b.product?.images?.slice(0, 1) || []);
                         }}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#5420A8] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#43188A]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#FACC15] px-3.5 py-1.5 text-xs font-bold text-[#1C1917] hover:bg-[#EAB308]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         Return Item
@@ -238,40 +238,40 @@ export default function MyRentals() {
 
       {/* Details Modal */}
       {detailBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#19152B]/65 p-4 backdrop-blur-md">
-          <div className="relative w-full max-w-lg rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-float">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/60 p-4 backdrop-blur-md">
+          <div className="relative w-full max-w-lg rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-float">
             <button
               onClick={() => setDetailBooking(null)}
-              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F8F7FC] text-[#77738A]"
+              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#FEFCE8] text-[#6B6559] hover:text-[#1C1917]"
             >
               <X className="h-4 w-4" />
             </button>
-            <h3 className="text-lg font-extrabold text-[#19152B]">Booking Summary</h3>
-            <p className="font-mono text-xs text-[#77738A]">ID: {detailBooking.id}</p>
+            <h3 className="text-lg font-extrabold text-[#1C1917]">Booking Summary</h3>
+            <p className="font-mono text-xs text-[#6B6559]">ID: {detailBooking.id}</p>
 
-            <div className="mt-4 space-y-2.5 rounded-2xl bg-[#F8F7FC] p-4 text-sm tabular-nums">
+            <div className="mt-4 space-y-2.5 rounded-2xl bg-[#FEFCE8] p-4 text-sm tabular-nums">
               <div className="flex justify-between">
-                <span className="text-[#77738A]">Item</span>
-                <span className="font-bold text-[#19152B]">{detailBooking.product?.title}</span>
+                <span className="text-[#6B6559]">Item</span>
+                <span className="font-bold text-[#1C1917]">{detailBooking.product?.title}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#77738A]">Status</span>
-                <span className="font-bold text-[#5420A8]">
+                <span className="text-[#6B6559]">Status</span>
+                <span className="font-bold text-[#B45309]">
                   {formatStatusLabel(detailBooking.status)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#77738A]">Period</span>
+                <span className="text-[#6B6559]">Period</span>
                 <span>
                   {formatDate(detailBooking.start_date)} – {formatDate(detailBooking.end_date)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#77738A]">Rental Cost</span>
+                <span className="text-[#6B6559]">Rental Cost</span>
                 <span>{formatCurrency(detailBooking.rental_cost)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#77738A]">Platform Fee</span>
+                <span className="text-[#6B6559]">Platform Fee</span>
                 <span>{formatCurrency(detailBooking.platform_fee)}</span>
               </div>
               <div className="flex justify-between text-[#16A36A]">
@@ -281,7 +281,7 @@ export default function MyRentals() {
                   {formatStatusLabel(detailBooking.deposit?.status || 'held')})
                 </span>
               </div>
-              <div className="flex justify-between border-t border-[#EAE6F2] pt-2.5 font-extrabold">
+              <div className="flex justify-between border-t border-[#EFE9D5] pt-2.5 font-extrabold">
                 <span>Total Paid</span>
                 <span>{formatCurrency(detailBooking.total_amount)}</span>
               </div>
@@ -292,31 +292,31 @@ export default function MyRentals() {
 
       {/* Return Modal */}
       {returnBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#19152B]/65 p-4 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/60 p-4 backdrop-blur-md">
           <form
             onSubmit={handleReturnSubmit}
-            className="relative w-full max-w-lg rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-float"
+            className="relative w-full max-w-lg rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-float"
           >
             <button
               type="button"
               onClick={() => setReturnBooking(null)}
-              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F8F7FC] text-[#77738A]"
+              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#FEFCE8] text-[#6B6559] hover:text-[#1C1917]"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <h3 className="text-lg font-extrabold text-[#19152B]">Submit Item Return</h3>
-            <p className="mt-1 text-xs text-[#77738A]">{returnBooking.product?.title}</p>
+            <h3 className="text-lg font-extrabold text-[#1C1917]">Submit Item Return</h3>
+            <p className="mt-1 text-xs text-[#6B6559]">{returnBooking.product?.title}</p>
 
             <div className="mt-4 space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#19152B]">
+                <label className="mb-1 block text-xs font-bold text-[#1C1917]">
                   Current Condition
                 </label>
                 <select
                   value={conditionStatus}
                   onChange={(e) => setConditionStatus(e.target.value)}
-                  className="w-full rounded-2xl border border-[#EAE6F2] px-3.5 py-2.5 text-sm font-medium outline-none focus:border-[#5420A8]"
+                  className="w-full rounded-2xl border border-[#EFE9D5] px-3.5 py-2.5 text-sm font-medium outline-none focus:border-[#EAB308]"
                 >
                   <option value="Like New">Like New</option>
                   <option value="Good">Good</option>
@@ -326,10 +326,10 @@ export default function MyRentals() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#19152B]">
+                <label className="mb-1 block text-xs font-bold text-[#1C1917]">
                   After-Rental Photos
                 </label>
-                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#7C3AED]/40 bg-[#F8F7FC] py-4 text-xs font-bold text-[#5420A8]">
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#EAB308]/60 bg-[#FEFCE8] py-4 text-xs font-bold text-[#B45309] hover:bg-[#FEF9C3]/60">
                   <Camera className="h-4 w-4" />
                   Upload Condition Photos
                   <input
@@ -347,7 +347,7 @@ export default function MyRentals() {
                         key={idx}
                         src={src}
                         alt=""
-                        className="h-16 w-20 rounded-xl border border-[#EAE6F2] object-cover"
+                        className="h-16 w-20 rounded-xl border border-[#EFE9D5] object-cover"
                       />
                     ))}
                   </div>
@@ -355,7 +355,7 @@ export default function MyRentals() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#19152B]">
+                <label className="mb-1 block text-xs font-bold text-[#1C1917]">
                   Return Notes
                 </label>
                 <textarea
@@ -363,7 +363,7 @@ export default function MyRentals() {
                   value={returnNotes}
                   onChange={(e) => setReturnNotes(e.target.value)}
                   placeholder="Everything cleaned, charged, and packed..."
-                  className="w-full rounded-2xl border border-[#EAE6F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                  className="w-full rounded-2xl border border-[#EFE9D5] px-3.5 py-2.5 text-sm outline-none focus:border-[#EAB308]"
                 />
               </div>
 
@@ -377,7 +377,7 @@ export default function MyRentals() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-2xl bg-[#5420A8] py-3 text-sm font-bold text-white hover:bg-[#43188A] disabled:opacity-60"
+                className="w-full rounded-2xl bg-[#FACC15] py-3 text-sm font-bold text-[#1C1917] hover:bg-[#EAB308] disabled:opacity-60"
               >
                 {submitting ? 'Submitting...' : 'Confirm Item Returned'}
               </button>

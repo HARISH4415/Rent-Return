@@ -176,14 +176,14 @@ export default function ListItem() {
     <div className="mx-auto w-full max-w-[1600px] px-4 py-10 sm:px-6 lg:px-10">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#7C3AED]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#CA8A04]">
             Lender Studio
           </span>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#19152B]">
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#1C1917]">
             {editId ? 'Edit Listing' : 'List an Item & Earn'}
           </h1>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#EFE9FA] px-4 py-1.5 text-xs font-bold text-[#5420A8]">
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#FEF9C3] px-4 py-1.5 text-xs font-bold text-[#A16207]">
           <Sparkles className="h-3.5 w-3.5" />
           Step {step} of 5 &bull; Live Card Preview
         </div>
@@ -202,13 +202,13 @@ export default function ListItem() {
               onClick={() => num < step && setStep(num)}
               className={`flex items-center gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition ${
                 isCurrent
-                  ? 'border-[#5420A8] bg-[#5420A8] text-white shadow-sm'
+                  ? 'border-[#EAB308] bg-[#FACC15] text-[#1C1917] shadow-sm'
                   : isDone
                   ? 'border-emerald-200 bg-emerald-50 text-[#16A36A]'
-                  : 'border-[#EAE6F2] bg-white text-[#77738A]'
+                  : 'border-[#EFE9D5] bg-white text-[#6B6559]'
               }`}
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/20 text-xs font-extrabold">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/70 text-xs font-extrabold text-[#1C1917]">
                 {isDone ? '✓' : num}
               </span>
               <span className="hidden text-xs font-bold sm:inline">{label}</span>
@@ -220,12 +220,12 @@ export default function ListItem() {
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Left: Wizard Form */}
         <div className="lg:col-span-8">
-          <div className="rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-card sm:p-8">
+          <div className="rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-card sm:p-8">
             {step === 1 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-extrabold text-[#19152B]">1. Product Details</h2>
+                <h2 className="text-xl font-extrabold text-[#1C1917]">1. Product Details</h2>
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold text-[#19152B]">
+                  <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">
                     Product Title
                   </label>
                   <input
@@ -233,16 +233,16 @@ export default function ListItem() {
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
                     placeholder="e.g., Canon EOS R6 Mark II + RF 24-105mm Lens"
-                    className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-3 text-sm outline-none focus:border-[#5420A8]"
+                    className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-3 text-sm outline-none focus:border-[#EAB308]"
                   />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Category</label>
+                    <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Category</label>
                     <select
                       value={form.category_id}
                       onChange={(e) => setForm({ ...form, category_id: e.target.value })}
-                      className="w-full rounded-2xl border border-[#EAE6F2] bg-white px-4 py-3 text-sm font-medium outline-none focus:border-[#5420A8]"
+                      className="w-full rounded-2xl border border-[#EFE9D5] bg-white px-4 py-3 text-sm font-medium outline-none focus:border-[#EAB308]"
                     >
                       {categories.map((cat) => (
                         <option key={cat.id} value={cat.id}>
@@ -252,11 +252,11 @@ export default function ListItem() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Condition</label>
+                    <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Condition</label>
                     <select
                       value={form.condition}
                       onChange={(e) => setForm({ ...form, condition: e.target.value })}
-                      className="w-full rounded-2xl border border-[#EAE6F2] bg-white px-4 py-3 text-sm font-medium outline-none focus:border-[#5420A8]"
+                      className="w-full rounded-2xl border border-[#EFE9D5] bg-white px-4 py-3 text-sm font-medium outline-none focus:border-[#EAB308]"
                     >
                       <option value="Like New">Like New</option>
                       <option value="Excellent">Excellent</option>
@@ -266,7 +266,7 @@ export default function ListItem() {
                   </div>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold text-[#19152B]">
+                  <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">
                     Description &amp; Accessories
                   </label>
                   <textarea
@@ -274,7 +274,7 @@ export default function ListItem() {
                     value={form.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                     placeholder="Mention included batteries, carrying case, memory cards, or usage notes..."
-                    className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-3 text-sm outline-none focus:border-[#5420A8]"
+                    className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-3 text-sm outline-none focus:border-[#EAB308]"
                   />
                 </div>
               </div>
@@ -282,13 +282,13 @@ export default function ListItem() {
 
             {step === 2 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-extrabold text-[#19152B]">2. Upload Photos</h2>
-                <label className="flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[#7C3AED]/40 bg-[#F8F7FC] p-10 text-center transition hover:border-[#5420A8]">
-                  <Upload className="h-9 w-9 text-[#5420A8]" />
-                  <p className="mt-3 text-sm font-extrabold text-[#19152B]">
+                <h2 className="text-xl font-extrabold text-[#1C1917]">2. Upload Photos</h2>
+                <label className="flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[#EAB308] bg-[#FEFCE8] p-10 text-center transition hover:bg-[#FEF9C3]/60">
+                  <Upload className="h-9 w-9 text-[#CA8A04]" />
+                  <p className="mt-3 text-sm font-extrabold text-[#1C1917]">
                     {uploading ? 'Uploading...' : 'Drop images here or click to browse'}
                   </p>
-                  <p className="mt-1 text-xs text-[#77738A]">Clear daylight photos convert 3x better</p>
+                  <p className="mt-1 text-xs text-[#6B6559]">Clear daylight photos convert 3x better</p>
                   <input
                     type="file"
                     accept="image/*"
@@ -309,7 +309,7 @@ export default function ListItem() {
                           images: prev.images.includes(url) ? prev.images : [...prev.images, url],
                         }))
                       }
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE6F2] bg-[#F8F7FC] px-3.5 py-1.5 text-xs font-bold text-[#5420A8] hover:bg-[#EFE9FA]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#EFE9D5] bg-[#FEFCE8] px-3.5 py-1.5 text-xs font-bold text-[#A16207] hover:bg-[#FEF9C3]"
                     >
                       <ImagePlus className="h-3.5 w-3.5" />
                       Add Sample #{idx + 1}
@@ -320,7 +320,7 @@ export default function ListItem() {
                 {form.images.length > 0 && (
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {form.images.map((img, idx) => (
-                      <div key={idx} className="relative overflow-hidden rounded-2xl border border-[#EAE6F2]">
+                      <div key={idx} className="relative overflow-hidden rounded-2xl border border-[#EFE9D5]">
                         <img src={img} alt="" className="h-32 w-full object-cover" />
                         <button
                           type="button"
@@ -343,10 +343,10 @@ export default function ListItem() {
 
             {step === 3 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-extrabold text-[#19152B]">3. Set Rental Pricing</h2>
+                <h2 className="text-xl font-extrabold text-[#1C1917]">3. Set Rental Pricing</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold text-[#19152B]">
+                    <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">
                       Daily Price (INR ₹)
                     </label>
                     <input
@@ -354,11 +354,11 @@ export default function ListItem() {
                       min={1}
                       value={form.price_per_day}
                       onChange={(e) => setForm({ ...form, price_per_day: e.target.value })}
-                      className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-3 text-base font-extrabold outline-none focus:border-[#5420A8]"
+                      className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-3 text-base font-extrabold outline-none focus:border-[#EAB308]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold text-[#19152B]">
+                    <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">
                       Refundable Security Deposit (INR ₹)
                     </label>
                     <input
@@ -366,18 +366,18 @@ export default function ListItem() {
                       min={0}
                       value={form.security_deposit}
                       onChange={(e) => setForm({ ...form, security_deposit: e.target.value })}
-                      className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-3 text-base font-extrabold outline-none focus:border-[#5420A8]"
+                      className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-3 text-base font-extrabold outline-none focus:border-[#EAB308]"
                     />
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#19152B] p-5 text-white">
-                  <p className="text-xs font-bold uppercase tracking-wider text-violet-300">
+                <div className="rounded-2xl border border-[#FDE047] bg-[#FEF9C3] p-5 text-[#1C1917]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#A16207]">
                     Projected Monthly Income
                   </p>
-                  <p className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-400">
+                  <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#16A36A]">
                     {formatCurrency(Number(form.price_per_day || 0) * 8 * 0.95)} / month
                   </p>
-                  <p className="mt-1 text-xs text-slate-300">
+                  <p className="mt-1 text-xs text-[#6B6559]">
                     Based on 8 rental days per month after 5% lender payout fee.
                   </p>
                 </div>
@@ -386,38 +386,38 @@ export default function ListItem() {
 
             {step === 4 && (
               <div className="space-y-5">
-                <h2 className="text-xl font-extrabold text-[#19152B]">
+                <h2 className="text-xl font-extrabold text-[#1C1917]">
                   4. Availability &amp; Pickup Location
                 </h2>
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold text-[#19152B]">
+                  <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">
                     Pickup Neighborhood / City
                   </label>
                   <div className="relative">
-                    <MapPin className="absolute left-4 top-3.5 h-4 w-4 text-[#5420A8]" />
+                    <MapPin className="absolute left-4 top-3.5 h-4 w-4 text-[#CA8A04]" />
                     <input
                       type="text"
                       value={form.location}
                       onChange={(e) => setForm({ ...form, location: e.target.value })}
-                      className="w-full rounded-2xl border border-[#EAE6F2] py-3 pl-10 pr-4 text-sm outline-none focus:border-[#5420A8]"
+                      className="w-full rounded-2xl border border-[#EFE9D5] py-3 pl-10 pr-4 text-sm outline-none focus:border-[#EAB308]"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold text-[#19152B]">
+                  <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">
                     Listing Status
                   </label>
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full rounded-2xl border border-[#EAE6F2] bg-white px-4 py-3 text-sm font-medium outline-none focus:border-[#5420A8]"
+                    className="w-full rounded-2xl border border-[#EFE9D5] bg-white px-4 py-3 text-sm font-medium outline-none focus:border-[#EAB308]"
                   >
                     <option value="active">Active (Visible to borrowers)</option>
                     <option value="inactive">Inactive (Draft mode)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold text-[#19152B]">
+                  <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">
                     Block Unavailable Dates
                   </label>
                   <div className="flex gap-2">
@@ -425,12 +425,12 @@ export default function ListItem() {
                       type="date"
                       value={blockDateInput}
                       onChange={(e) => setBlockDateInput(e.target.value)}
-                      className="rounded-2xl border border-[#EAE6F2] px-3.5 py-2 text-sm outline-none focus:border-[#5420A8]"
+                      className="rounded-2xl border border-[#EFE9D5] px-3.5 py-2 text-sm outline-none focus:border-[#EAB308]"
                     />
                     <button
                       type="button"
                       onClick={addBlockedDate}
-                      className="rounded-2xl border border-[#5420A8] px-4 py-2 text-xs font-bold text-[#5420A8] hover:bg-[#EFE9FA]"
+                      className="rounded-2xl border border-[#EAB308] bg-[#FEF9C3] px-4 py-2 text-xs font-bold text-[#1C1917] hover:bg-[#FACC15]"
                     >
                       Block Date
                     </button>
@@ -440,7 +440,7 @@ export default function ListItem() {
                       {form.unavailable_dates.map((d) => (
                         <span
                           key={d}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE9FA] px-3 py-1 text-xs font-bold text-[#5420A8]"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF9C3] px-3 py-1 text-xs font-bold text-[#A16207]"
                         >
                           {d}
                           <button
@@ -466,25 +466,25 @@ export default function ListItem() {
               <div className="space-y-4">
                 <div className="flex items-center gap-2 text-[#16A36A]">
                   <CheckCircle2 className="h-5 w-5" />
-                  <h2 className="text-xl font-extrabold text-[#19152B]">5. Review &amp; Publish</h2>
+                  <h2 className="text-xl font-extrabold text-[#1C1917]">5. Review &amp; Publish</h2>
                 </div>
-                <p className="text-sm text-[#77738A]">
+                <p className="text-sm text-[#6B6559]">
                   Your listing preview on the right shows exactly how borrowers will see your item. Click publish when ready!
                 </p>
-                <div className="rounded-2xl bg-[#F8F7FC] p-4 text-sm text-[#19152B]">
+                <div className="rounded-2xl bg-[#FEFCE8] p-4 text-sm text-[#1C1917]">
                   <p className="font-bold">{form.title}</p>
-                  <p className="mt-1 text-xs text-[#77738A]">{form.description}</p>
+                  <p className="mt-1 text-xs text-[#6B6559]">{form.description}</p>
                 </div>
               </div>
             )}
 
             {/* Wizard Footer */}
-            <div className="mt-8 flex items-center justify-between border-t border-[#EAE6F2] pt-5">
+            <div className="mt-8 flex items-center justify-between border-t border-[#EFE9D5] pt-5">
               <button
                 type="button"
                 disabled={step === 1}
                 onClick={() => setStep((s) => Math.max(1, s - 1))}
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#EAE6F2] px-5 py-2.5 text-sm font-bold text-[#19152B] hover:bg-[#F8F7FC] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#EFE9D5] px-5 py-2.5 text-sm font-bold text-[#1C1917] hover:bg-[#FEFCE8] disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Back
@@ -493,7 +493,7 @@ export default function ListItem() {
                 <button
                   type="button"
                   onClick={() => validateStep() && setStep((s) => s + 1)}
-                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#5420A8] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#43188A]"
+                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#FACC15] px-6 py-2.5 text-sm font-extrabold text-[#1C1917] hover:bg-[#EAB308]"
                 >
                   Continue
                   <ChevronRight className="h-4 w-4" />
@@ -515,42 +515,42 @@ export default function ListItem() {
         {/* Right: Live Marketplace Card Preview */}
         <div className="lg:col-span-4">
           <div className="sticky top-24 space-y-3">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#77738A]">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[#6B6559]">
               Live Borrower Card Preview
             </p>
-            <div className="overflow-hidden rounded-3xl border border-[#EAE6F2] bg-white shadow-card">
-              <div className="relative aspect-[4/3] bg-[#F8F7FC]">
+            <div className="overflow-hidden rounded-3xl border border-[#EFE9D5] bg-white shadow-card">
+              <div className="relative aspect-[4/3] bg-[#FEFCE8]">
                 <img
                   src={form.images[0] || SAMPLE_PRESETS[0]}
                   alt="Preview"
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#19152B]">
+                <span className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#1C1917]">
                   {form.condition}
                 </span>
               </div>
               <div className="p-5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="rounded-full bg-[#EFE9FA] px-2.5 py-0.5 text-[11px] font-bold text-[#5420A8]">
+                  <span className="rounded-full bg-[#FEF9C3] px-2.5 py-0.5 text-[11px] font-bold text-[#A16207]">
                     {selectedCategory?.name || 'Category'}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#19152B]">
-                    <Star className="h-3.5 w-3.5 fill-[#F2A93B] text-[#F2A93B]" /> 5.0
+                  <span className="inline-flex items-center gap-1 font-bold text-[#1C1917]">
+                    <Star className="h-3.5 w-3.5 fill-[#EAB308] text-[#EAB308]" /> 5.0
                   </span>
                 </div>
-                <p className="mt-2.5 line-clamp-2 text-base font-extrabold text-[#19152B]">
+                <p className="mt-2.5 line-clamp-2 text-base font-extrabold text-[#1C1917]">
                   {form.title || 'Your item title appears here'}
                 </p>
-                <p className="mt-1.5 flex items-center gap-1 text-xs text-[#77738A]">
-                  <MapPin className="h-3.5 w-3.5 text-[#5420A8]" />
+                <p className="mt-1.5 flex items-center gap-1 text-xs text-[#6B6559]">
+                  <MapPin className="h-3.5 w-3.5 text-[#CA8A04]" />
                   {form.location || 'Austin, TX'}
                 </p>
-                <div className="mt-4 flex items-center justify-between border-t border-[#EAE6F2] pt-3.5">
+                <div className="mt-4 flex items-center justify-between border-t border-[#EFE9D5] pt-3.5">
                   <div>
-                    <span className="text-xl font-extrabold tabular-nums text-[#19152B]">
+                    <span className="text-xl font-extrabold tabular-nums text-[#1C1917]">
                       {formatCurrency(form.price_per_day || 0)}
                     </span>
-                    <span className="text-xs text-[#77738A]"> / day</span>
+                    <span className="text-xs text-[#6B6559]"> / day</span>
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#16A36A]">
                     <ShieldCheck className="h-3.5 w-3.5" />

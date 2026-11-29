@@ -143,26 +143,26 @@ export default function Profile() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#EAE6F2] bg-white p-6 shadow-card sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#EFE9D5] bg-white p-6 shadow-card sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           <div className="relative">
             <img
               src={
                 form.avatar_url ||
-                `https://ui-avatars.com/api/?name=${encodeURIComponent(user.full_name)}&background=5420A8&color=fff`
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(user.full_name)}&background=FACC15&color=1C1917`
               }
               alt={user.full_name}
-              className="h-20 w-20 rounded-3xl object-cover ring-4 ring-[#EFE9FA]"
+              className="h-20 w-20 rounded-3xl object-cover ring-4 ring-[#FEF9C3]"
             />
-            <label className="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#EAE6F2] bg-white text-[#5420A8] shadow-sm hover:bg-[#EFE9FA]">
+            <label className="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#EFE9D5] bg-white text-[#B45309] shadow-sm hover:bg-[#FEF9C3]">
               <Camera className="h-4 w-4" />
               <input type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
             </label>
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-[#19152B]">{user.full_name}</h1>
-            <p className="text-sm text-[#77738A]">{user.email}</p>
-            <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#EFE9FA] px-3 py-1 text-xs font-bold text-[#5420A8]">
+            <h1 className="text-xl font-extrabold text-[#1C1917]">{user.full_name}</h1>
+            <p className="text-sm text-[#6B6559]">{user.email}</p>
+            <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#FEF9C3] px-3 py-1 text-xs font-bold text-[#854D0E]">
               <ShieldCheck className="h-3.5 w-3.5" />
               {verifiedCount}/3 Trust Verifications Complete
             </div>
@@ -176,7 +176,7 @@ export default function Profile() {
             await refreshUser();
             toast.success('Marketplace data reset to defaults.');
           }}
-          className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#EAE6F2] px-4 py-2 text-xs font-bold text-[#77738A] hover:text-[#19152B]"
+          className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#EFE9D5] px-4 py-2 text-xs font-bold text-[#6B6559] hover:bg-[#FEFCE8] hover:text-[#1C1917]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Reset Sample Data
@@ -193,8 +193,8 @@ export default function Profile() {
               onClick={() => setTab(t.id)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
                 tab === t.id
-                  ? 'bg-[#5420A8] text-white shadow-sm'
-                  : 'border border-[#EAE6F2] bg-white text-[#77738A] hover:text-[#19152B]'
+                  ? 'bg-[#FACC15] text-[#1C1917] shadow-sm'
+                  : 'border border-[#EFE9D5] bg-white text-[#6B6559] hover:text-[#1C1917]'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -207,60 +207,60 @@ export default function Profile() {
       {tab === 'info' && (
         <form
           onSubmit={handleSaveProfile}
-          className="rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-card"
+          className="rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-card"
         >
-          <h2 className="text-lg font-extrabold text-[#19152B]">Personal Information</h2>
+          <h2 className="text-lg font-extrabold text-[#1C1917]">Personal Information</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Full Name</label>
+              <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Full Name</label>
               <input
                 type="text"
                 value={form.full_name}
                 onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm outline-none focus:border-[#EAB308]"
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Phone</label>
+              <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Phone</label>
               <input
                 type="text"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm outline-none focus:border-[#EAB308]"
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#19152B]">City</label>
+              <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">City</label>
               <input
                 type="text"
                 value={form.city}
                 onChange={(e) => setForm({ ...form, city: e.target.value })}
-                className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm outline-none focus:border-[#EAB308]"
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Email</label>
+              <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Email</label>
               <input
                 type="email"
                 disabled
                 value={user.email}
-                className="w-full rounded-2xl border border-[#EAE6F2] bg-[#F8F7FC] px-4 py-2.5 text-sm text-[#77738A]"
+                className="w-full rounded-2xl border border-[#EFE9D5] bg-[#FEFCE8] px-4 py-2.5 text-sm text-[#6B6559]"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-xs font-bold text-[#19152B]">Bio</label>
+              <label className="mb-1.5 block text-xs font-bold text-[#1C1917]">Bio</label>
               <textarea
                 rows={3}
                 value={form.bio}
                 onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                className="w-full rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                className="w-full rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm outline-none focus:border-[#EAB308]"
               />
             </div>
           </div>
           <button
             type="submit"
             disabled={saving}
-            className="mt-5 rounded-full bg-[#5420A8] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#43188A]"
+            className="mt-5 rounded-full bg-[#FACC15] px-6 py-2.5 text-xs font-bold text-[#1C1917] hover:bg-[#EAB308]"
           >
             {saving ? 'Saving...' : 'Save Changes'}
           </button>
@@ -268,8 +268,8 @@ export default function Profile() {
       )}
 
       {tab === 'trust' && (
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-card">
-          <h2 className="text-lg font-extrabold text-[#19152B]">Identity &amp; Trust Badges</h2>
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-card">
+          <h2 className="text-lg font-extrabold text-[#1C1917]">Identity &amp; Trust Badges</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             {[
               { key: 'email_verified', label: 'Email Verification', value: user.email_verified },
@@ -278,11 +278,11 @@ export default function Profile() {
             ].map((item) => (
               <div
                 key={item.key}
-                className="flex items-center justify-between rounded-2xl border border-[#EAE6F2] bg-[#F8F7FC] p-4"
+                className="flex items-center justify-between rounded-2xl border border-[#EFE9D5] bg-[#FEFCE8] p-4"
               >
                 <div>
-                  <p className="text-xs font-extrabold text-[#19152B]">{item.label}</p>
-                  <p className={`mt-1 text-xs font-bold ${item.value ? 'text-[#16A36A]' : 'text-[#F2A93B]'}`}>
+                  <p className="text-xs font-extrabold text-[#1C1917]">{item.label}</p>
+                  <p className={`mt-1 text-xs font-bold ${item.value ? 'text-[#16A36A]' : 'text-[#CA8A04]'}`}>
                     {item.value ? 'Verified' : 'Pending'}
                   </p>
                 </div>
@@ -292,7 +292,7 @@ export default function Profile() {
                   <button
                     type="button"
                     onClick={() => handleVerify(item.key, item.label)}
-                    className="rounded-full bg-[#5420A8] px-3 py-1 text-xs font-bold text-white"
+                    className="rounded-full bg-[#FACC15] px-3 py-1 text-xs font-bold text-[#1C1917] hover:bg-[#EAB308]"
                   >
                     Verify
                   </button>
@@ -304,17 +304,17 @@ export default function Profile() {
       )}
 
       {tab === 'addresses' && (
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-card">
-          <h2 className="text-lg font-extrabold text-[#19152B]">Saved Pickup Addresses</h2>
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-card">
+          <h2 className="text-lg font-extrabold text-[#1C1917]">Saved Pickup Addresses</h2>
           <div className="mt-4 space-y-2.5">
             {(user.saved_addresses || []).map((addr) => (
               <div
                 key={addr.id}
-                className="flex items-center justify-between rounded-2xl border border-[#EAE6F2] bg-[#F8F7FC] px-4 py-3"
+                className="flex items-center justify-between rounded-2xl border border-[#EFE9D5] bg-[#FEFCE8] px-4 py-3"
               >
                 <div>
-                  <p className="text-sm font-extrabold text-[#19152B]">{addr.label}</p>
-                  <p className="text-xs text-[#77738A]">{addr.address}</p>
+                  <p className="text-sm font-extrabold text-[#1C1917]">{addr.label}</p>
+                  <p className="text-xs text-[#6B6559]">{addr.address}</p>
                 </div>
                 <button
                   type="button"
@@ -332,18 +332,18 @@ export default function Profile() {
               placeholder="Label (e.g., Home)"
               value={newAddr.label}
               onChange={(e) => setNewAddr({ ...newAddr, label: e.target.value })}
-              className="rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm outline-none focus:border-[#5420A8] sm:w-40"
+              className="rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm outline-none focus:border-[#EAB308] sm:w-40"
             />
             <input
               type="text"
               placeholder="Street address, City, Zip"
               value={newAddr.address}
               onChange={(e) => setNewAddr({ ...newAddr, address: e.target.value })}
-              className="flex-1 rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+              className="flex-1 rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm outline-none focus:border-[#EAB308]"
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1 rounded-full bg-[#5420A8] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#43188A]"
+              className="inline-flex items-center justify-center gap-1 rounded-full bg-[#FACC15] px-5 py-2.5 text-xs font-bold text-[#1C1917] hover:bg-[#EAB308]"
             >
               <Plus className="h-4 w-4" />
               Add Address
@@ -353,8 +353,8 @@ export default function Profile() {
       )}
 
       {tab === 'notifications' && (
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-card">
-          <h2 className="text-lg font-extrabold text-[#19152B]">Notification Preferences</h2>
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-card">
+          <h2 className="text-lg font-extrabold text-[#1C1917]">Notification Preferences</h2>
           <div className="mt-4 space-y-3">
             {[
               { key: 'bookingUpdates', label: 'Booking requests, approvals & return reminders' },
@@ -363,14 +363,14 @@ export default function Profile() {
             ].map((pref) => (
               <label
                 key={pref.key}
-                className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#EAE6F2] px-4 py-3.5"
+                className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#EFE9D5] px-4 py-3.5 hover:bg-[#FEFCE8]/40"
               >
-                <span className="text-sm font-semibold text-[#19152B]">{pref.label}</span>
+                <span className="text-sm font-semibold text-[#1C1917]">{pref.label}</span>
                 <input
                   type="checkbox"
                   checked={Boolean(user.notification_prefs?.[pref.key])}
                   onChange={() => toggleNotifPref(pref.key)}
-                  className="h-4 w-4 accent-[#5420A8]"
+                  className="h-4 w-4 accent-[#EAB308]"
                 />
               </label>
             ))}
@@ -379,26 +379,26 @@ export default function Profile() {
       )}
 
       {tab === 'messages' && (
-        <div className="rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-card">
-          <h2 className="text-lg font-extrabold text-[#19152B]">
+        <div className="rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-card">
+          <h2 className="text-lg font-extrabold text-[#1C1917]">
             Messages Inbox ({messages.length})
           </h2>
           <div className="mt-4 max-h-72 space-y-2.5 overflow-y-auto">
             {messages.length === 0 ? (
-              <p className="text-sm text-[#77738A]">No messages yet.</p>
+              <p className="text-sm text-[#6B6559]">No messages yet.</p>
             ) : (
               messages.map((m) => (
                 <div
                   key={m.id}
-                  className="rounded-2xl border border-[#EAE6F2] bg-[#F8F7FC] p-3.5 text-sm"
+                  className="rounded-2xl border border-[#EFE9D5] bg-[#FEFCE8] p-3.5 text-sm"
                 >
-                  <div className="flex items-center justify-between text-xs text-[#77738A]">
-                    <span className="font-extrabold text-[#19152B]">
+                  <div className="flex items-center justify-between text-xs text-[#6B6559]">
+                    <span className="font-extrabold text-[#1C1917]">
                       {m.sender_id === user.id ? 'You' : m.sender?.full_name || 'Member'}
                     </span>
                     <span>{formatDateTime(m.created_at)}</span>
                   </div>
-                  <p className="mt-1 text-xs text-[#19152B]">{m.body}</p>
+                  <p className="mt-1 text-xs text-[#1C1917]">{m.body}</p>
                 </div>
               ))
             )}
@@ -410,11 +410,11 @@ export default function Profile() {
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
                 placeholder="Reply to latest conversation..."
-                className="flex-1 rounded-2xl border border-[#EAE6F2] px-4 py-2.5 text-sm outline-none focus:border-[#5420A8]"
+                className="flex-1 rounded-2xl border border-[#EFE9D5] px-4 py-2.5 text-sm outline-none focus:border-[#EAB308]"
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#5420A8] px-5 py-2.5 text-xs font-bold text-white"
+                className="rounded-full bg-[#FACC15] px-5 py-2.5 text-xs font-bold text-[#1C1917] hover:bg-[#EAB308]"
               >
                 Send
               </button>

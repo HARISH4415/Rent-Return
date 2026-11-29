@@ -122,7 +122,7 @@ export default function AdminDashboard() {
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-violet-400">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#FACC15]">
             Executive Overview
           </span>
           <h1 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
@@ -131,7 +131,7 @@ export default function AdminDashboard() {
         </div>
         <button
           onClick={exportCsvReport}
-          className="inline-flex items-center gap-2 rounded-full bg-[#7C3AED] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#5420A8]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#FACC15] px-5 py-2.5 text-xs font-bold text-[#1C1917] transition hover:bg-[#EAB308]"
         >
           <Download className="h-4 w-4" />
           Export CSV Report
@@ -140,31 +140,31 @@ export default function AdminDashboard() {
 
       {/* KPI Row */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-3xl border border-white/10 bg-[#141026] p-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Users</p>
+        <div className="rounded-3xl border border-white/10 bg-[#18150E] p-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-stone-400">Total Users</p>
           <p className="mt-2 text-3xl font-extrabold tabular-nums text-white">{users.length}</p>
           <p className="mt-1 text-xs text-emerald-400">Verified neighborhood accounts</p>
         </div>
-        <div className="rounded-3xl border border-white/10 bg-[#141026] p-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Listings</p>
+        <div className="rounded-3xl border border-white/10 bg-[#18150E] p-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-stone-400">Total Listings</p>
           <p className="mt-2 text-3xl font-extrabold tabular-nums text-white">{products.length}</p>
-          <p className="mt-1 text-xs text-violet-300">
+          <p className="mt-1 text-xs text-[#FDE047]">
             {products.filter((p) => p.status === 'active').length} active items
           </p>
         </div>
-        <div className="rounded-3xl border border-white/10 bg-[#141026] p-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Bookings</p>
+        <div className="rounded-3xl border border-white/10 bg-[#18150E] p-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-stone-400">Total Bookings</p>
           <p className="mt-2 text-3xl font-extrabold tabular-nums text-white">{bookings.length}</p>
           <p className="mt-1 text-xs text-amber-300">
             {disputes.filter((d) => d.status === 'open').length} open disputes
           </p>
         </div>
-        <div className="rounded-3xl border border-violet-500/30 bg-[#191333] p-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-violet-300">Gross Volume</p>
+        <div className="rounded-3xl border border-[#FACC15]/35 bg-[#1F1A0F] p-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#FDE047]">Gross Volume</p>
           <p className="mt-2 text-3xl font-extrabold tabular-nums text-emerald-400">
             {formatCurrency(totalRevenue)}
           </p>
-          <p className="mt-1 text-xs text-slate-400">Active + completed bookings</p>
+          <p className="mt-1 text-xs text-stone-400">Active + completed bookings</p>
         </div>
       </div>
 
@@ -178,8 +178,8 @@ export default function AdminDashboard() {
               onClick={() => setTab(t.id)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
                 tab === t.id
-                  ? 'bg-[#7C3AED] text-white'
-                  : 'border border-white/10 bg-[#141026] text-slate-300 hover:bg-white/10'
+                  ? 'bg-[#FACC15] text-[#1C1917]'
+                  : 'border border-white/10 bg-[#18150E] text-stone-300 hover:bg-white/10'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -191,42 +191,42 @@ export default function AdminDashboard() {
 
       {tab === 'overview' && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border border-white/10 bg-[#141026] p-6">
+          <div className="rounded-3xl border border-white/10 bg-[#18150E] p-6">
             <h2 className="text-base font-extrabold text-white">Monthly Booking Volume</h2>
-            <p className="text-xs text-slate-400">Completed &amp; confirmed rentals</p>
+            <p className="text-xs text-stone-400">Completed &amp; confirmed rentals</p>
             <div className="mt-4 h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={ANALYTICS_SERIES}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#262042" />
-                  <XAxis dataKey="month" stroke="#94A3B8" fontSize={12} />
-                  <YAxis stroke="#94A3B8" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2E291D" />
+                  <XAxis dataKey="month" stroke="#A8A29E" fontSize={12} />
+                  <YAxis stroke="#A8A29E" fontSize={12} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#120E24',
-                      borderColor: '#3B2F6B',
+                      backgroundColor: '#18150E',
+                      borderColor: '#4A412A',
                       borderRadius: '16px',
                       color: '#fff',
                     }}
                   />
-                  <Bar dataKey="bookings" fill="#7C3AED" radius={[10, 10, 0, 0]} />
+                  <Bar dataKey="bookings" fill="#FACC15" radius={[10, 10, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-[#141026] p-6">
+          <div className="rounded-3xl border border-white/10 bg-[#18150E] p-6">
             <h2 className="text-base font-extrabold text-white">Gross Revenue Growth (INR ₹)</h2>
-            <p className="text-xs text-slate-400">Rental fees + platform commission</p>
+            <p className="text-xs text-stone-400">Rental fees + platform commission</p>
             <div className="mt-4 h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={ANALYTICS_SERIES}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#262042" />
-                  <XAxis dataKey="month" stroke="#94A3B8" fontSize={12} />
-                  <YAxis stroke="#94A3B8" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2E291D" />
+                  <XAxis dataKey="month" stroke="#A8A29E" fontSize={12} />
+                  <YAxis stroke="#A8A29E" fontSize={12} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#120E24',
-                      borderColor: '#3B2F6B',
+                      backgroundColor: '#18150E',
+                      borderColor: '#4A412A',
                       borderRadius: '16px',
                       color: '#fff',
                     }}
@@ -247,10 +247,10 @@ export default function AdminDashboard() {
       )}
 
       {tab === 'users' && (
-        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#141026] p-6">
+        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#18150E] p-6">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase text-slate-400">
+              <tr className="border-b border-white/10 text-xs uppercase text-stone-400">
                 <th className="pb-3">User</th>
                 <th className="pb-3">Role</th>
                 <th className="pb-3">City</th>
@@ -264,10 +264,10 @@ export default function AdminDashboard() {
                 <tr key={u.id}>
                   <td className="py-3.5">
                     <p className="font-bold text-white">{u.full_name}</p>
-                    <p className="text-xs text-slate-400">{u.email}</p>
+                    <p className="text-xs text-stone-400">{u.email}</p>
                   </td>
-                  <td className="py-3.5 text-xs capitalize text-violet-300">{u.role}</td>
-                  <td className="py-3.5 text-xs text-slate-300">{u.city}</td>
+                  <td className="py-3.5 text-xs capitalize text-[#FDE047]">{u.role}</td>
+                  <td className="py-3.5 text-xs text-stone-300">{u.city}</td>
                   <td className="py-3.5 text-xs">
                     {u.identity_verified ? (
                       <span className="text-emerald-400">ID Verified</span>
@@ -289,7 +289,7 @@ export default function AdminDashboard() {
                         toast.success(u.is_suspended ? 'Account reinstated' : 'Account suspended');
                         loadAll();
                       }}
-                      className="rounded-full border border-white/15 px-3.5 py-1 text-xs font-bold text-slate-200 hover:bg-white/10"
+                      className="rounded-full border border-white/15 px-3.5 py-1 text-xs font-bold text-stone-200 hover:bg-white/10"
                     >
                       {u.is_suspended ? 'Reinstate' : 'Suspend'}
                     </button>
@@ -302,10 +302,10 @@ export default function AdminDashboard() {
       )}
 
       {tab === 'listings' && (
-        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#141026] p-6">
+        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#18150E] p-6">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase text-slate-400">
+              <tr className="border-b border-white/10 text-xs uppercase text-stone-400">
                 <th className="pb-3">Listing</th>
                 <th className="pb-3">Owner</th>
                 <th className="pb-3">Rate</th>
@@ -317,11 +317,11 @@ export default function AdminDashboard() {
               {products.map((p) => (
                 <tr key={p.id}>
                   <td className="py-3.5 font-bold text-white">{p.title}</td>
-                  <td className="py-3.5 text-xs text-slate-300">{p.owner?.full_name}</td>
+                  <td className="py-3.5 text-xs text-stone-300">{p.owner?.full_name}</td>
                   <td className="py-3.5 text-xs font-bold text-emerald-400">
                     {formatCurrency(p.price_per_day)}/d
                   </td>
-                  <td className="py-3.5 text-xs text-violet-300">{formatStatusLabel(p.status)}</td>
+                  <td className="py-3.5 text-xs text-[#FDE047]">{formatStatusLabel(p.status)}</td>
                   <td className="py-3.5 text-right">
                     <div className="inline-flex gap-2">
                       <button
@@ -332,7 +332,7 @@ export default function AdminDashboard() {
                           toast.success('Listing visibility updated');
                           loadAll();
                         }}
-                        className="rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-slate-200 hover:bg-white/10"
+                        className="rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-stone-200 hover:bg-white/10"
                       >
                         {p.status === 'active' ? 'Pause' : 'Activate'}
                       </button>
@@ -356,10 +356,10 @@ export default function AdminDashboard() {
       )}
 
       {tab === 'bookings' && (
-        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#141026] p-6">
+        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#18150E] p-6">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase text-slate-400">
+              <tr className="border-b border-white/10 text-xs uppercase text-stone-400">
                 <th className="pb-3">Item</th>
                 <th className="pb-3">Participants</th>
                 <th className="pb-3">Dates</th>
@@ -372,16 +372,16 @@ export default function AdminDashboard() {
               {bookings.map((b) => (
                 <tr key={b.id}>
                   <td className="py-3.5 font-bold text-white">{b.product?.title}</td>
-                  <td className="py-3.5 text-xs text-slate-300">
+                  <td className="py-3.5 text-xs text-stone-300">
                     {b.borrower?.full_name} &rarr; {b.lender?.full_name}
                   </td>
-                  <td className="py-3.5 text-xs text-slate-400">
+                  <td className="py-3.5 text-xs text-stone-400">
                     {formatDate(b.start_date)} – {formatDate(b.end_date)}
                   </td>
                   <td className="py-3.5 text-xs font-extrabold text-emerald-400">
                     {formatCurrency(b.total_amount)}
                   </td>
-                  <td className="py-3.5 text-xs text-violet-300">{formatStatusLabel(b.status)}</td>
+                  <td className="py-3.5 text-xs text-[#FDE047]">{formatStatusLabel(b.status)}</td>
                   <td className="py-3.5 text-right">
                     {b.status !== 'cancelled' && b.status !== 'completed' && (
                       <button
@@ -408,11 +408,11 @@ export default function AdminDashboard() {
           {returns.map((r) => (
             <div
               key={r.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 bg-[#141026] p-5"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 bg-[#18150E] p-5"
             >
               <div>
                 <p className="font-bold text-white">{r.product?.title}</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-stone-400">
                   Borrower: {r.borrower?.full_name} &bull; Condition: {r.condition_status} &bull;
                   Status: {formatStatusLabel(r.approval_status)}
                 </p>
@@ -436,10 +436,10 @@ export default function AdminDashboard() {
       )}
 
       {tab === 'payments' && (
-        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#141026] p-6">
+        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#18150E] p-6">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase text-slate-400">
+              <tr className="border-b border-white/10 text-xs uppercase text-stone-400">
                 <th className="pb-3">Ref</th>
                 <th className="pb-3">Type</th>
                 <th className="pb-3">Method</th>
@@ -451,13 +451,13 @@ export default function AdminDashboard() {
             <tbody className="divide-y divide-white/10">
               {payments.map((p) => (
                 <tr key={p.id}>
-                  <td className="py-3.5 font-mono text-xs text-slate-400">{p.transaction_ref}</td>
+                  <td className="py-3.5 font-mono text-xs text-stone-400">{p.transaction_ref}</td>
                   <td className="py-3.5 text-xs font-bold text-white">
                     {formatStatusLabel(p.type)}
                   </td>
-                  <td className="py-3.5 text-xs text-slate-300">{p.payment_method}</td>
-                  <td className="py-3.5 text-xs text-slate-400">{formatCurrency(p.platform_fee)}</td>
-                  <td className="py-3.5 text-xs text-violet-300">{formatStatusLabel(p.status)}</td>
+                  <td className="py-3.5 text-xs text-stone-300">{p.payment_method}</td>
+                  <td className="py-3.5 text-xs text-stone-400">{formatCurrency(p.platform_fee)}</td>
+                  <td className="py-3.5 text-xs text-[#FDE047]">{formatStatusLabel(p.status)}</td>
                   <td className="py-3.5 text-right text-xs font-extrabold text-emerald-400">
                     {formatCurrency(p.amount)}
                   </td>
@@ -473,18 +473,18 @@ export default function AdminDashboard() {
           {disputes.map((d) => (
             <div
               key={d.id}
-              className="rounded-3xl border border-white/10 bg-[#141026] p-6"
+              className="rounded-3xl border border-white/10 bg-[#18150E] p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <ShieldAlert className="h-4 w-4 text-rose-400" />
                     <span className="font-bold text-white">{d.reason}</span>
-                    <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-violet-300">
+                    <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-[#FDE047]">
                       {formatStatusLabel(d.status)}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs text-slate-300">{d.description}</p>
+                  <p className="mt-2 text-xs text-stone-300">{d.description}</p>
                   {d.resolution_notes && (
                     <p className="mt-2 text-xs text-emerald-400">
                       Resolution: {d.resolution_notes}
@@ -518,7 +518,7 @@ export default function AdminDashboard() {
                         toast.success('Dispute resolved: deposit awarded to lender');
                         loadAll();
                       }}
-                      className="rounded-full bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-white"
+                      className="rounded-full bg-[#FACC15] px-3.5 py-1.5 text-xs font-bold text-[#1C1917] hover:bg-[#EAB308]"
                     >
                       Award Lender
                     </button>
@@ -531,33 +531,33 @@ export default function AdminDashboard() {
       )}
 
       {tab === 'settings' && (
-        <div className="max-w-xl space-y-4 rounded-3xl border border-white/10 bg-[#141026] p-7">
+        <div className="max-w-xl space-y-4 rounded-3xl border border-white/10 bg-[#18150E] p-7">
           <h2 className="text-base font-extrabold text-white">Marketplace Policy Settings</h2>
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-slate-300">
+            <label className="mb-1.5 block text-xs font-bold text-stone-300">
               Borrower Service Fee (%)
             </label>
             <input
               type="number"
               value={platformFeePct}
               onChange={(e) => setPlatformFeePct(e.target.value)}
-              className="w-full rounded-2xl border border-white/15 bg-[#0B0816] px-4 py-2.5 text-sm text-white outline-none"
+              className="w-full rounded-2xl border border-white/15 bg-[#12100B] px-4 py-2.5 text-sm text-white outline-none focus:border-[#FACC15]"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-slate-300">
+            <label className="mb-1.5 block text-xs font-bold text-stone-300">
               Auto-Release Security Deposit Window (Hours)
             </label>
             <input
               type="number"
               value={autoReleaseHours}
               onChange={(e) => setAutoReleaseHours(e.target.value)}
-              className="w-full rounded-2xl border border-white/15 bg-[#0B0816] px-4 py-2.5 text-sm text-white outline-none"
+              className="w-full rounded-2xl border border-white/15 bg-[#12100B] px-4 py-2.5 text-sm text-white outline-none focus:border-[#FACC15]"
             />
           </div>
           <button
             onClick={() => toast.success('Platform policy settings saved!')}
-            className="rounded-full bg-[#7C3AED] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#5420A8]"
+            className="rounded-full bg-[#FACC15] px-6 py-2.5 text-xs font-bold text-[#1C1917] hover:bg-[#EAB308]"
           >
             Save Admin Settings
           </button>

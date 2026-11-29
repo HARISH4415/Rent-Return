@@ -31,23 +31,23 @@ export default function GeminiAssistantModal({ open, onClose, products = [] }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#19152B]/65 p-4 backdrop-blur-md">
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-[#EAE6F2] bg-white p-7 shadow-float">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/60 p-4 backdrop-blur-md">
+      <div className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-[#EFE9D5] bg-white p-7 shadow-float">
         <button
           onClick={onClose}
-          className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F8F7FC] text-[#77738A] hover:text-[#19152B]"
+          className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#FEFCE8] text-[#6B6559] hover:text-[#1C1917]"
           aria-label="Close AI Assistant"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#5420A8] text-white">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FACC15] text-[#1C1917]">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-lg font-extrabold text-[#19152B]">AI Gear Concierge</h3>
-            <p className="text-xs text-[#77738A]">
+            <h3 className="text-lg font-extrabold text-[#1C1917]">AI Gear Concierge</h3>
+            <p className="text-xs text-[#6B6559]">
               Tell us what you are building, filming, or celebrating — we will match nearby gear.
             </p>
           </div>
@@ -65,12 +65,12 @@ export default function GeminiAssistantModal({ open, onClose, products = [] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="e.g., I need to shoot a 4K outdoor reel and light a backyard dinner..."
-            className="flex-1 rounded-2xl border border-[#EAE6F2] px-4 py-3 text-sm outline-none focus:border-[#5420A8]"
+            className="flex-1 rounded-2xl border border-[#EFE9D5] px-4 py-3 text-sm outline-none focus:border-[#EAB308]"
           />
           <button
             type="submit"
             disabled={loading}
-            className="rounded-2xl bg-[#5420A8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#43188A] disabled:opacity-60"
+            className="rounded-2xl bg-[#FACC15] px-5 py-3 text-sm font-extrabold text-[#1C1917] transition hover:bg-[#EAB308] disabled:opacity-60"
           >
             {loading ? 'Matching...' : 'Find Gear'}
           </button>
@@ -82,7 +82,7 @@ export default function GeminiAssistantModal({ open, onClose, products = [] }) {
               key={p}
               type="button"
               onClick={() => runSearch(p)}
-              className="rounded-full border border-[#EAE6F2] bg-[#F8F7FC] px-3 py-1.5 text-xs font-semibold text-[#19152B] transition hover:border-[#7C3AED] hover:text-[#5420A8]"
+              className="rounded-full border border-[#EFE9D5] bg-[#FEFCE8] px-3 py-1.5 text-xs font-semibold text-[#1C1917] transition hover:border-[#EAB308] hover:bg-[#FEF9C3]"
             >
               {p}
             </button>
@@ -90,8 +90,8 @@ export default function GeminiAssistantModal({ open, onClose, products = [] }) {
         </div>
 
         {result && (
-          <div className="mt-6 space-y-3 border-t border-[#EAE6F2] pt-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#5420A8]">
+          <div className="mt-6 space-y-3 border-t border-[#EFE9D5] pt-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B45309]">
               {result.summary}
             </p>
             <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
@@ -100,7 +100,7 @@ export default function GeminiAssistantModal({ open, onClose, products = [] }) {
                   key={product.id}
                   to={`/products/${product.id}`}
                   onClick={onClose}
-                  className="flex items-center gap-4 rounded-2xl border border-[#EAE6F2] p-3 transition hover:border-[#7C3AED] hover:bg-[#F8F7FC]"
+                  className="flex items-center gap-4 rounded-2xl border border-[#EFE9D5] p-3 transition hover:border-[#EAB308] hover:bg-[#FEFCE8]"
                 >
                   <img
                     src={product.images?.[0]}
@@ -108,16 +108,16 @@ export default function GeminiAssistantModal({ open, onClose, products = [] }) {
                     className="h-16 w-20 shrink-0 rounded-xl object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-extrabold text-[#19152B]">
+                    <p className="truncate text-sm font-extrabold text-[#1C1917]">
                       {product.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#77738A]">{reason}</p>
+                    <p className="mt-0.5 text-xs text-[#6B6559]">{reason}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-extrabold tabular-nums text-[#5420A8]">
+                    <p className="text-sm font-extrabold tabular-nums text-[#B45309]">
                       {formatCurrency(product.price_per_day)}/d
                     </p>
-                    <ArrowRight className="ml-auto mt-1 h-4 w-4 text-[#77738A]" />
+                    <ArrowRight className="ml-auto mt-1 h-4 w-4 text-[#6B6559]" />
                   </div>
                 </Link>
               ))}

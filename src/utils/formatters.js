@@ -1,7 +1,7 @@
 export const FALLBACK_PRODUCT_IMAGE =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'><rect width='800' height='600' fill='#EFE9FA'/><circle cx='400' cy='265' r='64' fill='#5420A8' fill-opacity='0.14'/><path d='M365 285l24-30 20 22 14-16 26 32H365z' fill='#5420A8'/><circle cx='385' cy='243' r='8' fill='#7C3AED'/><text x='400' y='365' font-family='sans-serif' font-size='22' font-weight='700' fill='#5420A8' text-anchor='middle'>Rent &amp; Return</text></svg>`
+    `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'><rect width='800' height='600' fill='#FEF9C3'/><circle cx='400' cy='265' r='64' fill='#EAB308' fill-opacity='0.22'/><path d='M365 285l24-30 20 22 14-16 26 32H365z' fill='#CA8A04'/><circle cx='385' cy='243' r='8' fill='#EAB308'/><text x='400' y='365' font-family='sans-serif' font-size='22' font-weight='700' fill='#1C1917' text-anchor='middle'>Rent &amp; Return</text></svg>`
   );
 
 export function formatCurrency(amount) {
@@ -85,15 +85,15 @@ export function haversineMiles(lat1, lon1, lat2, lon2) {
 export function getStatusBadgeStyle(status) {
   const map = {
     active: 'bg-emerald-50 text-[#16A36A] border-emerald-200',
-    confirmed: 'bg-[#5420A8]/10 text-[#5420A8] border-[#5420A8]/20',
+    confirmed: 'bg-[#FEF9C3] text-[#A16207] border-[#FDE047]',
     pending: 'bg-amber-50 text-amber-700 border-amber-200',
-    return_pending: 'bg-violet-50 text-[#7C3AED] border-violet-200',
+    return_pending: 'bg-[#FEFCE8] text-[#B45309] border-[#FDE68A]',
     completed: 'bg-emerald-50 text-[#16A36A] border-emerald-200',
     approved: 'bg-emerald-50 text-[#16A36A] border-emerald-200',
     refunded: 'bg-emerald-50 text-[#16A36A] border-emerald-200',
     held: 'bg-amber-50 text-amber-700 border-amber-200',
-    booked: 'bg-violet-50 text-[#7C3AED] border-violet-200',
-    inactive: 'bg-slate-100 text-[#77738A] border-slate-200',
+    booked: 'bg-[#FEF9C3] text-[#A16207] border-[#FDE047]',
+    inactive: 'bg-stone-100 text-[#6B6559] border-stone-200',
     cancelled: 'bg-rose-50 text-rose-600 border-rose-200',
     rejected: 'bg-rose-50 text-rose-600 border-rose-200',
     disputed: 'bg-rose-50 text-rose-600 border-rose-200',
@@ -101,7 +101,7 @@ export function getStatusBadgeStyle(status) {
     resolved_refund: 'bg-emerald-50 text-[#16A36A] border-emerald-200',
     resolved_forfeit: 'bg-amber-50 text-amber-700 border-amber-200',
   };
-  return map[status] || 'bg-slate-100 text-[#77738A] border-slate-200';
+  return map[status] || 'bg-stone-100 text-[#6B6559] border-stone-200';
 }
 
 export function formatStatusLabel(status) {
